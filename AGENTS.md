@@ -10,7 +10,7 @@ Este documento serve como guia de contexto, normas e instruções operacionais p
 - **Curso:** Engenharia da Computação
 - **Disciplina:** Redes de Computadores e Comunicação de Dados
 - **Professor:** Msc. Cláudio Aroucha
-- **Equipe 10:** Ronaldy Lima, Luã e Felipe Almada
+- **Equipe 10:** Ronaldy Lima França, Luã Coimbra Santiago Saunders e Felipe Augusto Sousa de Almada
 - **Prazos:**
   - **06/12/2026:** Entrega do relatório técnico em PDF via SIGAA.
   - **07/12/2026:** Apresentação oral e defesa do projeto em sala de aula (duração estrita de 15 minutos).
