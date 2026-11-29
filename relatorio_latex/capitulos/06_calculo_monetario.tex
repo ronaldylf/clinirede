@@ -1,0 +1,109 @@
+\chapter{Cálculo Monetário dos Materiais e Mão de Obra}
+\label{cap:calculo_monetario}
+
+\section{Metodologia Orçamentária e Premissas de Projeto}
+O cálculo orçamentário do projeto de cabeamento estruturado da Clínica Médica CliniRede fundamenta-se na elaboração de uma Lista Quantitativa de Materiais (\textit{Bill of Materials} -- BOM) e na planilha detalhada de custos de serviços de mão de obra especializada em engenharia de redes.
+
+As cotações de preços foram obtidas a partir de tabelas de distribuidores nacionais homologados no mercado brasileiro, adotando marcas líderes em conformidade com as normas ABNT e certificações Anatel (Furukawa Electric LatAm, Legrand, APC/Schneider Electric, Tigre e Hilti). 
+
+Nas estimativas de quantitativos foram incorporadas as seguintes margens de segurança e boas práticas de engenharia:
+\begin{itemize}
+    \item \textbf{Cabo Horizontal:} A distância média física do lance horizontal calculada em planta foi de 26,0~m. Aplicou-se um fator de majoração técnica de \textbf{20\%} para absorver subidas e descidas de eletrocalha, curvas, desvios no entreforro e pontas de decapagem e conectorização nos racks e tomadas ($69 \times 26\text{ m} \times 1,20 = 2.152,8\text{ m}$). Considerando caixas de 305 metros, o projeto prevê a aquisição de 8 caixas (totalizando 2.440 metros, com sobra estratégica de segurança);
+    \item \textbf{Reserva de Portas e Hardware:} Para atendimento aos 69 pontos ativos, foram especificados 4 módulos de Patch Panel de 24 portas (2 na ER e 2 no TR), totalizando 96 portas e conferindo uma margem de expansão imediata de \textbf{28,1\%} sem necessidade de aquisição de novos painéis;
+    \item \textbf{Mão de Obra e Testes de Certificação:} Atendendo à exigência do professor orientador, o orçamento engloba a totalidade dos serviços técnicos especializados, com ênfase obrigatória na \textbf{Certificação de Desempenho dos Enlaces Permanentes} em conformidade com a ABNT NBR 14565:2025 (Seção 7), utilizando instrumento calibrado de alta precisão (Fluke Networks DSX-5000/8000).
+\end{itemize}
+
+\section{Custos de Materiais e Equipamentos Passivos}
+A Tabela~\ref{tab:custos_materiais} discrimina detalhadamente os insumos passivos de conectividade, cabos, infraestrutura metálica e condicionamento elétrico ininterrupto.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Planilha de Custos de Materiais e Equipamentos de Infraestrutura}
+\label{tab:custos_materiais}
+\begin{tabularx}{\textwidth}{lXcccr}
+\toprule
+\textbf{Item} & \textbf{Descrição do Material} & \textbf{Qtd.} & \textbf{Unid.} & \textbf{Unit. (R\$)} & \textbf{Total (R\$)} \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{1. Cabos e Fibras Ópticas}}} \\
+1.1 & Cabo Cat6 U/UTP LSZH (Cx 305m) -- Furukawa & 8 & Cx & 1.150,00 & 9.200,00 \\
+1.2 & Cabo Óptico Tight Buffer OM3 6F -- Furukawa & 50 & m & 22,00 & 1.100,00 \\
+1.3 & Cabo Cat6A F/UTP LSZH (Contingência) & 60 & m & 8,50 & 510,00 \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{2. Conectividade Passiva e Cordões}}} \\
+2.1 & Keystone Jack RJ-45 Cat6 T568A Furukawa & 80 & pç & 16,50 & 1.320,00 \\
+2.2 & Espelhos modulares 4x2 e 4x4 c/ identificação & 38 & pç & 12,00 & 456,00 \\
+2.3 & Patch Panel 24 portas Cat6 1U 19" Furukawa & 4 & pç & 420,00 & 1.680,00 \\
+2.4 & Patch Cord Cat6 U/UTP 1,5m LSZH (Racks) & 75 & pç & 18,00 & 1.350,00 \\
+2.5 & Patch Cord Cat6 U/UTP 2,5m LSZH (Área Trab.) & 75 & pç & 22,00 & 1.650,00 \\
+2.6 & Distribuidor Interno Óptico (DIO) 1U 24F & 2 & pç & 380,00 & 760,00 \\
+2.7 & Acopladores LC-Duplex OM3 + Pigtails 1,5m & 12 & cj & 35,00 & 420,00 \\
+2.8 & Cordões Ópticos Duplex LC-LC OM3 2,0m & 4 & pç & 65,00 & 260,00 \\
+2.9 & Organizadores de cabos horizontais 1U c/ tampa & 6 & pç & 65,00 & 390,00 \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{3. Infraestrutura Metálica, Caminhos e Gabinetes}}} \\
+3.1 & Eletrocalha perfurada galvanizada 100x50 (3m) & 15 & br & 85,00 & 1.275,00 \\
+3.2 & Acessórios (emendas, curvas 90°, tês, tampas) & 1 & lte & 1.450,00 & 1.450,00 \\
+3.3 & Suspensões roscadas 3/8" e suportes de fixação & 1 & lte & 880,00 & 880,00 \\
+3.4 & Eletrodutos PEAD 1" e caixas de derivação & 1 & lte & 750,00 & 750,00 \\
+3.5 & Sistema de selagem corta-fogo (*firestop*) shaft & 1 & lte & 1.200,00 & 1.200,00 \\
+3.6 & Rack Fechado 19" 42U x 800mm ventilado (ER) & 1 & pç & 3.800,00 & 3.800,00 \\
+3.7 & Rack Fechado 19" 24U x 600mm ventilado (TR) & 1 & pç & 2.100,00 & 2.100,00 \\
+3.8 & Réguas PDU 19" 8 tomadas 20A com disjuntor & 4 & pç & 180,00 & 720,00 \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{4. Condicionamento de Energia Ininterrupta (UPS)}}} \\
+4.1 & Nobreak Senoidal Online 3,0 kVA (Sala ER) & 1 & pç & 4.500,00 & 4.500,00 \\
+4.2 & Nobreak Senoidal 1,5 kVA (Sala TR) & 1 & pç & 2.400,00 & 2.400,00 \\
+\midrule
+\multicolumn{5}{l}{\textbf{SUBTOTAL MATERIAIS E EQUIPAMENTOS PASSIVOS}} & \textbf{37.581,00} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Custos de Mão de Obra Especializada e Serviços Técnicos}
+A Tabela~\ref{tab:custos_mao_de_obra} apresenta o detalhamento financeiro dos serviços técnicos qualificados de infraestrutura civil, lançamento, conectorização, fusão óptica e certificação de rede.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Planilha de Custos de Mão de Obra Especializada e Certificação}
+\label{tab:custos_mao_de_obra}
+\begin{tabularx}{\textwidth}{lXcccr}
+\toprule
+\textbf{Item} & \textbf{Descrição do Serviço Técnico} & \textbf{Qtd.} & \textbf{Unid.} & \textbf{Unit. (R\$)} & \textbf{Total (R\$)} \\
+\midrule
+5.1 & Montagem de eletrocalhas suspensas e shaft & 45 & m & 45,00 & 2.025,00 \\
+5.2 & Lançamento de cabos horizontais e backbone & 69 & pto & 35,00 & 2.415,00 \\
+5.3 & Conectorização de tomadas fêmea e espelhos (WA) & 69 & pto & 20,00 & 1.380,00 \\
+5.4 & Terminação 110 IDC em Patch Panels nos racks & 69 & pta & 15,00 & 1.035,00 \\
+5.5 & Fusão óptica de precisão e acomodação em DIOs & 12 & fusão & 80,00 & 960,00 \\
+5.6 & Montagem física, aterramento e gestão dos racks & 2 & rack & 650,00 & 1.300,00 \\
+5.7 & \textbf{Certificação Fluke Networks DSX (NBR 14565)} & 69 & pto & 30,00 & 2.070,00 \\
+5.8 & Coordenação técnica, testes finais e ART (CREA) & 1 & global & 3.500,00 & 3.500,00 \\
+\midrule
+\multicolumn{5}{l}{\textbf{SUBTOTAL MÃO DE OBRA ESPECIALIZADA}} & \textbf{14.685,00} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Demonstrativo de Investimento Global}
+A composição consolidada do custo total do projeto de infraestrutura de cabeamento estruturado da Clínica Médica CliniRede é apresentada na Tabela~\ref{tab:resumo_orcamento}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Consolidação Financeira do Investimento Global}
+\label{tab:resumo_orcamento}
+\begin{tabularx}{0.85\textwidth}{Xrr}
+\toprule
+\textbf{Grupo de Custos} & \textbf{Valor (R\$)} & \textbf{Participação (\%)} \\
+\midrule
+Materiais de Conectividade, Cabos e Racks & 37.581,00 & 71,9\% \\
+Mão de Obra de Instalação e Certificação NBR 14565 & 14.685,00 & 28,1\% \\
+\midrule
+\textbf{VALOR TOTAL GLOBAL DO PROJETO} & \textbf{52.266,00} & \textbf{100,0\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+O investimento global de \textbf{R\$~52.266,00} representa uma solução técnica de excelente custo-benefício para uma clínica de saúde de médio porte com dois pavimentos e 69 pontos permanentes de alta velocidade, correspondendo a um custo médio aproximado de \textbf{R\$~757,48 por ponto de rede completamente instalado, identificado e certificado com laudo técnico}.

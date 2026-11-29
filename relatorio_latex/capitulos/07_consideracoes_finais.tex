@@ -1,0 +1,24 @@
+\chapter{Considerações Finais}
+\label{cap:consideracoes_finais}
+
+\section{Síntese dos Resultados Técnicos e Normativos}
+O presente trabalho apresentou o desenvolvimento integral do projeto de engenharia de infraestrutura de telecomunicações e cabeamento estruturado para a edificação comercial da \textbf{Clínica Médica CliniRede}, em conformidade rigorosa com os requisitos da disciplina de Redes de Computadores e Comunicação de Dados da Universidade Federal do Maranhão (UFMA).
+
+Ao longo dos capítulos, foram contemplados com rigor matemático e rastreabilidade conceitual todos os 7 tópicos exigidos pela ementa acadêmica, fundamentando cada decisão nas normas brasileiras vigentes:
+\begin{enumerate}
+    \item \textbf{ABNT NBR 14565:2025:} Adoção da topologia estrela hierárquica centrada na Sala de Equipamentos (ER / BD) e Sala de Telecomunicações (TR / FD); emprego de cabeamento horizontal balanceado Categoria 6 U/UTP com capa LSZH (retardante a chamas e livre de halogênios); garantia de comprimentos de enlace permanente inferiores a 40 metros (largamente abaixo do teto de 90 metros); backbone híbrido redundante de alta velocidade composto por enlace óptico multimodo OM3 (6 fibras, 10G) e contingência em cobre Cat6A; e padronização da terminação em T568A;
+    \item \textbf{ABNT NBR 16415:2021:} Dimensionamento espacial, físico e ambiental das salas técnicas (climatização ininterrupta, controle de umidade, portas corta-fogo de 0,90~m com abertura externa e iluminação de 500 lux); dimensionamento das eletrocalhas perfuradas galvanizadas suspensas com taxa de ocupação inicial de \textbf{20,35\%} (atendendo ao limite de 40\% do Anexo B); prumada vertical em shaft exclusivo de $400\times 200\text{ mm}$ com tratamento de selagem corta-fogo (*firestopping* TRRF 120 min conforme Anexo D); e garantia de afastamento físico mínimo de 20~cm em relação aos circuitos elétricos de potência para imunidade eletromagnética.
+\end{enumerate}
+
+\section{Escalabilidade e Análise do Ciclo de Vida Útil}
+A infraestrutura passiva projetada confere à edificação uma expectativa de vida útil operacional superior a \textbf{15 anos}, assegurando capacidade de suportar evoluções tecnológicas futuras sem necessidade de substituição de dutos ou quebra de alvenaria:
+\begin{itemize}
+    \item \textbf{Folga Residual em Caminhos:} A taxa de ocupação das eletrocalhas principais preserva aproximadamente \textbf{79,6\%} de espaço livre na seção transversal, permitindo a passagem futura de novos cabos de dados para novos equipamentos de telemedicina ou sensores IoT;
+    \item \textbf{Reserva em Patch Panels:} A especificação de 96 portas em patch panels para 69 pontos ativos oferece \textbf{28,1\%} de portas sobressalentes pré-instaladas nos racks;
+    \item \textbf{Flexibilidade do Backbone Óptico:} O cabo óptico OM3 de 6 fibras possibilita upgrade de velocidade para 25GBASE-SR ou 40GBASE-SR por meio de agregação de canais ou multiplexação por comprimento de onda, atendendo a demandas futuras de imagens médicas tridimensionais de altíssima resolução.
+\end{itemize}
+
+\section{Viabilidade Financeira e Considerações da Equipe}
+A análise de custos demonstrou a total viabilidade econômico-financeira do empreendimento, totalizando um investimento global de \textbf{R\$~52.266,00}, dos quais R\$~37.581,00 correspondem a materiais de primeira linha (Furukawa, Legrand, APC/Schneider) e R\$~14.685,00 a serviços técnicos de engenharia e mão de obra especializada. O custo unitário resultante de aproximadamente \textbf{R\$~757,48 por ponto de rede certificado com scanner Fluke DSX} posiciona a solução em patamar altamente competitivo para o segmento de saúde privada de médio porte.
+
+A realização deste projeto consolidou a aplicação prática dos conceitos teóricos de camadas de rede, propagação de sinais eletromagnéticos, atenuação, diafonia e normas ABNT estudados sob a orientação do Professor Msc. Cláudio Aroucha. A Equipe 10 (Ronaldy Lima França, Luã Coimbra Santiago Saunders e Felipe Augusto Sousa de Almada) conclui o trabalho com a certeza de ter concebido um projeto executivo robusto, seguro, normatizado e plenamente apto para implantação física real.

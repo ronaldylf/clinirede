@@ -1,0 +1,49 @@
+\chapter{Projeto BIM do Estudo de Caso}
+\label{cap:projeto_bim}
+
+\section{Metodologia BIM na Engenharia de Telecomunicações}
+A incorporação da metodologia \textbf{BIM} (\textit{Building Information Modeling} -- Modelagem da Informação da Construção) no desenvolvimento de projetos de infraestrutura de telecomunicações e cabeamento estruturado representa um salto de maturidade técnica em relação ao desenho computacional bidimensional tradicional (CAD).
+
+O modelo BIM não se restringe à mera representação geométrica tridimensional da edificação: ele constitui um banco de dados relacional e paramétrico contendo as propriedades físicas, elétricas, mecânicas e normativas de cada elemento construtivo. No contexto do cabeamento estruturado e dos caminhos físicos (disciplina MEP -- \textit{Mechanical, Electrical, and Plumbing}), o BIM propicia benefícios decisivos para a Clínica Médica CliniRede:
+\begin{enumerate}
+    \item \textbf{Compatibilização Espacial e Detecção de Conflitos (\textit{Clash Detection}):} Permite identificar antecipadamente, em ambiente virtual 3D, cruzamentos indevidos entre as eletrocalhas de telecomunicações, dutos de ar-condicionado (HVAC), canalizações de gases medicinais e eletrodutos de potência elétrica. Essa antecipação elimina o retrabalho em obra e garante o cumprimento rigoroso da distância mínima de segurança de 20~cm recomendada pela NBR 16415:2021;
+    \item \textbf{Levantamento Automatizado e Preciso de Quantitativos:} A extração direta de comprimentos de eletrocalhas, número de suportes roscados, caixas de tomada e gabinetes de rack a partir do modelo paramétrico assegura que a lista de materiais (BOM) coincida com precisão matemática com o que será instalado no canteiro de obras;
+    \item \textbf{Manutenção Operacional e Modelo \textit{As-Built}:} O arquivo digital BIM permanece como ativo de engenharia para a equipe de manutenção predial e TI da clínica durante todo o ciclo de vida do edifício, facilitando ampliações futuras de pontos de rede sem perfurações acidentais de tubulações ocultas.
+\end{enumerate}
+
+\section{Representação Gráfica das Plantas Baixas e Caminhos}
+Para atender aos requisitos de apresentação visual e detalhamento executivo, foram geradas as pranchas em planta baixa de alta resolução dos dois pavimentos da clínica, demonstrando a distribuição dos setores médicos, posicionamento dos gabinetes de telecomunicações, shafts verticais, tomadas de usuários (TO), câmeras CFTV e rotas de eletrocalhas suspensas.
+
+\subsection{Planta Baixa do Pavimento Térreo}
+A Figura~\ref{fig:planta_terreo} apresenta a planta baixa do pavimento térreo (área construída de 240~$\text{m}^2$), destacando a Sala de Equipamentos Principal (ER / MDF com Rack 42U), o Shaft vertical de telecomunicações e a malha de eletrocalhas que atende à recepção, triagem, consultórios 1 a 4 e salas de exames diagnósticos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/planta_baixa_terreo.png}
+    \caption{Planta Baixa de Cabeamento e Infraestrutura -- Pavimento Térreo (240~$\text{m}^2$)}
+    \label{fig:planta_terreo}
+\end{figure}
+
+\subsection{Planta Baixa do 1º Pavimento}
+A Figura~\ref{fig:planta_primeiro} ilustra a planta baixa do 1º pavimento (240~$\text{m}^2$), evidenciando a Sala de Telecomunicações de Andar (TR / IDF com Rack 24U), alinhada perpendicularmente ao shaft de prumada vertical, alimentando as eletrocalhas do corredor central que distribuem o cabeamento para o setor administrativo, financeiro, salas de reunião/telemedicina e consultórios 5 a 8.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/planta_baixa_primeiro_andar.png}
+    \caption{Planta Baixa de Cabeamento e Infraestrutura -- 1º Pavimento (240~$\text{m}^2$)}
+    \label{fig:planta_primeiro}
+\end{figure}
+
+\section{Modelagem Paramétrica Aberta em Formato IFC (ISO 16739)}
+Visando garantir a máxima interoperabilidade e permitir a visualização livre e aberta do projeto por parte da banca avaliadora, do professor e de outros profissionais da engenharia sem dependência de licenças de softwares comerciais proprietários, foi gerado o modelo tridimensional no padrão internacional aberto **Industry Foundation Classes** (IFC4 -- ISO 16739:2018):
+\begin{itemize}
+    \item \textbf{Arquivo Gerado:} Localizado no repositório do projeto em \texttt{bim/clinica\_cabeamento.ifc};
+    \item \textbf{Entidades BIM Modeladas:}
+    \begin{itemize}
+        \item \texttt{IfcBuildingStorey}: Pavimento Térreo ($Z=0,0\text{ m}$) e 1º Andar ($Z=3,5\text{ m}$);
+        \item \texttt{IfcCableCarrierSegment}: Eletrocalhas perfuradas galvanizadas de perfil paramétrico $100\times 50\text{ mm}$ modeladas no entreforro ($Z=3,0\text{ m}$);
+        \item \texttt{IfcElectricDistributionBoard}: Gabinetes metálicos fechados de rack 19" (Rack 42U na ER e Rack 24U no TR);
+        \item \texttt{IfcDuctSegment}: Shaft vertical de telecomunicações de $400\times 200\text{ mm}$ interligando os pavimentos com atributos de resistência ao fogo (*firestop* TRRF 120 min conforme NBR 16415 Anexo D).
+    \end{itemize}
+    \item \textbf{Acesso e Visualização Gratuita:} O arquivo \texttt{.ifc} pode ser aberto diretamente no navegador web através do \textbf{Autodesk Viewer} (\url{https://viewer.autodesk.com/}), permitindo orbitar o edifício em 3D, realizar cortes ortogonais e transversais nas eletrocalhas e extrair vistas personalizadas para apresentações técnicas.
+\end{itemize}

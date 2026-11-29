@@ -1,0 +1,137 @@
+\documentclass[12pt,a4paper]{report}
+
+% --- Pacotes Fundamentais ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[brazilian]{babel}
+\usepackage{geometry}
+\geometry{a4paper, top=3.0cm, bottom=2.0cm, left=3.0cm, right=2.0cm}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{url}
+\usepackage{cite}
+
+% Configuração de links e metadados PDF
+\usepackage[colorlinks=true, linkcolor=blue!80!black, citecolor=blue!80!black, urlcolor=blue!80!black]{hyperref}
+
+% Configurações de Parágrafo e Espaçamento
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.2cm}
+
+% Configuração de Cabeçalho e Rodapé
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% Formatação dos Títulos de Capítulos
+\titleformat{\chapter}[hang]
+  {\normalfont\bfseries\Large}
+  {\thechapter.\ }{0pt}{\Large}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+
+% =========================================================================
+% CAPA INSTITUCIONAL
+% =========================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    {\large \textbf{UNIVERSIDADE FEDERAL DO MARANHÃO -- UFMA}}\\[0.2cm]
+    {\large \textbf{CENTRO DE CIÊNCIAS EXATAS E TECNOLOGIA}}\\[0.2cm]
+    {\large \textbf{CURSO DE ENGENHARIA DA COMPUTAÇÃO}}\\[0.2cm]
+    {\large \textbf{DISCIPLINA: REDES DE COMPUTADORES E COMUNICAÇÃO DE DADOS}}\\[3.0cm]
+
+    {\Large \textbf{PROJETO DE CABEAMENTO ESTRUTURADO}}\\[0.4cm]
+    {\large \textbf{Infraestrutura de Telecomunicações para Edificação Comercial de Médio Porte: Clínica Médica CliniRede}}\\[2.5cm]
+
+    \raggedright
+    \hspace{0.5cm}\textbf{Professor:} Msc. Cláudio Aroucha\\[0.3cm]
+    \hspace{0.5cm}\textbf{Equipe 10:}\\
+    \hspace{1.0cm}Ronaldy Lima França\\
+    \hspace{1.0cm}Luã Coimbra Santiago Saunders\\
+    \hspace{1.0cm}Felipe Augusto Sousa de Almada\\[4.0cm]
+
+    \centering
+    \vfill
+    {\textbf{SÃO LUÍS -- MA}}\\
+    {\textbf{2026}}
+\end{titlepage}
+
+% =========================================================================
+% FOLHA DE ROSTO
+% =========================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    {\large \textbf{RONALDY LIMA FRANÇA, LUÃ COIMBRA SANTIAGO SAUNDERS E FELIPE AUGUSTO SOUSA DE ALMADA}}\\[3.5cm]
+
+    {\Large \textbf{PROJETO DE CABEAMENTO ESTRUTURADO}}\\[0.4cm]
+    {\large \textbf{Clínica Médica CliniRede}}\\[2.5cm]
+
+    \hfill
+    \begin{minipage}{0.55\textwidth}
+        \linespread{1.1}\small
+        Projeto de engenharia de cabeamento estruturado e caminhos de infraestrutura apresentado como requisito avaliativo parcial na disciplina de Redes de Computadores e Comunicação de Dados do Curso de Engenharia da Computação da Universidade Federal do Maranhão (UFMA).\\[0.4cm]
+        \textbf{Orientador:} Prof. Msc. Cláudio Aroucha
+    \end{minipage}
+
+    \vfill
+    {\textbf{SÃO LUÍS -- MA}}\\
+    {\textbf{2026}}
+\end{titlepage}
+
+% =========================================================================
+% SUMÁRIO E LISTAS
+% =========================================================================
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+
+% Início do Conteúdo Principal
+\pagenumbering{arabic}
+
+% =========================================================================
+% CAPÍTULOS DO TRABALHO (OS 7 TÓPICOS OBRIGATÓRIOS)
+% =========================================================================
+\input{capitulos/01_contextualizacao}
+\input{capitulos/02_elementos_funcionais}
+\input{capitulos/03_interconexao_hierarquia}
+\input{capitulos/04_localizacao_caminhos}
+\input{capitulos/05_projeto_bim}
+\input{capitulos/06_calculo_monetario}
+\input{capitulos/07_consideracoes_finais}
+
+% =========================================================================
+% REFERÊNCIAS BIBLIOGRÁFICAS (ABNT)
+% =========================================================================
+\newpage
+\nocite{*}
+\bibliographystyle{plain}
+\bibliography{referencias}
+
+\end{document}

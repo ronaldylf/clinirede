@@ -1,0 +1,50 @@
+\chapter{Interconexão e Hierarquia dos Subsistemas}
+\label{cap:interconexao_hierarquia}
+
+\section{Topologia Estrela Hierárquica}
+A arquitetura estrutural da rede de telecomunicações da Clínica Médica CliniRede foi projetada rigorosamente com base na \textbf{Topologia Estrela Hierárquica} (\textit{Hierarchical Star Topology}), padrão mandatório estipulado pela norma \textbf{ABNT NBR 14565:2025} (Seção 5.2). 
+
+A topologia estrela hierárquica estabelece que todos os canais de cabeamento partem de nós centrais distribuidores de maneira radial, eliminando laços em anel passivos e garantindo que eventuais rompimentos em cabos individuais afetem exclusivamente uma única tomada de usuário, sem comprometer a integridade dos demais setores operacionais da clínica médica.
+
+\section{Distribuidores e Níveis Hierárquicos}
+A hierarquia dos subsistemas da CliniRede é constituída por dois níveis distribuidores fundamentais:
+\begin{enumerate}
+    \item \textbf{Distribuidor de Edifício (BD -- \textit{Building Distributor}):} Localizado na Sala de Equipamentos (ER) no Térreo, o BD atua como o nó raiz da rede local. Nele concentram-se o tráfego de saída para as operadoras de telecomunicações (WAN/Internet), os servidores locais de prontuário eletrônico e a matriz central de comutação (\textit{Core Switch}). O BD também atende diretamente como distribuidor horizontal para os 33 pontos de telecomunicações do piso térreo;
+    \item \textbf{Distribuidor de Piso (FD -- \textit{Floor Distributor}):} Localizado na Sala de Telecomunicações (TR) do 1º Andar, o FD atua como nó intermediário subordinado hierarquicamente ao BD. O FD recebe o cabeamento de backbone (enlace óptico e metálico) e redistribui a conectividade horizontal para as 36 tomadas de telecomunicações do primeiro pavimento.
+\end{enumerate}
+
+A Figura~\ref{fig:diagrama_hierarquia} ilustra o diagrama unifilar de blocos representando a hierarquia física e lógica dos subsistemas da edificação.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figuras/diagrama_hierarquia.png}
+    \caption{Diagrama de Interconexão e Hierarquia dos Subsistemas (NBR 14565:2025)}
+    \label{fig:diagrama_hierarquia}
+\end{figure}
+
+\section{Métodos de Conexão: Conexão Cruzada (\textit{Cross-Connect})}
+Para a interconexão entre os equipamentos ativos (switches de rede de distribuição e acesso) e os cabos fixos de cabeamento horizontal e de backbone, adota-se formalmente a arquitetura de \textbf{Conexão Cruzada} (\textit{Cross-Connect}), em oposição ao método de interconexão direta (\textit{Interconnect}).
+
+Na conexão cruzada, os cabos permanentes vindos das áreas de trabalho terminam na parte traseira de blocos de Patch Panels de 24 portas RJ-45 Categoria 6. Um segundo bloco de Patch Panel ou as portas dos switches de rede são então interligadas exclusivamente através de cordões de manobra frontais (\textit{patch cords} flexíveis de 1,5~m). Essa estratégia técnica traz vantagens cruciais para um ambiente de saúde:
+\begin{itemize}
+    \item \textbf{Preservação dos Equipamentos Ativos:} As conexões e desconexões decorrentes de reconfigurações lógicas, mudança de salas ou manutenções periódicas ocorrem exclusivamente nos patch panels e patch cords, preservando os conectores RJ-45 internos das placas dos switches corporativos contra desgastes por atrito mecânico;
+    \item \textbf{Flexibilidade de Roteamento:} Qualquer ponto de rede da clínica pode ser rapidamente remanejado entre diferentes segmentos de VLAN (dados administrativos, VLAN médica de exames, VLAN de voz VoIP ou rede Wi-Fi de visitantes) mediante a simples alteração de um cordão frontal de manobra no rack;
+    \item \textbf{Facilidade de Teste e Isolamento de Falhas:} Permite a desconexão imediata de um enlace permanente para acoplamento de instrumentos de teste e certificação de cabos (como o scanner Fluke DSX) sem desativar a porta do switch.
+\end{itemize}
+
+\section{Padrão de Pinagem: ABNT T568A}
+A terminação dos condutores de cobre nos conectores modulares fêmea Keystone Jack das tomadas de parede (TO) e nos conectores traseiros tipo IDC 110 dos patch panels segue estritamente o \textbf{Padrão de Pinagem T568A}, de acordo com a recomendação formal da ABNT NBR 14565:2025.
+
+A pinagem T568A estabelece a seguinte disposição física das vias por par trançado balanceado:
+\begin{itemize}
+    \item \textbf{Pino 1:} Branco do Verde (Par 3 -- Transmissão TX+);
+    \item \textbf{Pino 2:} Verde (Par 3 -- Transmissão TX-);
+    \item \textbf{Pino 3:} Branco do Laranja (Par 2 -- Recepção RX+);
+    \item \textbf{Pino 4:} Azul (Par 1 -- Dados / Voz);
+    \item \textbf{Pino 5:} Branco do Azul (Par 1 -- Dados / Voz);
+    \item \textbf{Pino 6:} Laranja (Par 2 -- Recepção RX-);
+    \item \textbf{Pino 7:} Branco do Marrom (Par 4 -- Alimentação PoE / Uso futuro);
+    \item \textbf{Pino 8:} Marrom (Par 4 -- Alimentação PoE / Uso futuro).
+\end{itemize}
+
+A adoção unificada do padrão T568A em 100\% dos pontos do edifício assegura o correto balanceamento elétrico dos pares trançados, minimiza o descasamento de impedância na conectorização e garante total compatibilidade com sistemas legados de telecomunicações e normas governamentais brasileiras.
