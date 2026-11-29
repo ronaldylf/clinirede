@@ -1,0 +1,103 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('Projeto de Cabeamento Estruturado - Clinica CliniRede','NBR 14565:2025','NBR 16415:2021'),'2;1');
+FILE_NAME('clinica_cabeamento.ifc','2026-11-28T16:00:00',('Equipe 10 - Ronaldy Lima Franca, Lua Coimbra Santiago Saunders, Felipe Augusto Sousa de Almada'),('UFMA - Engenharia da Computacao'),'Python IFC Generator','Antigravity BIM Suite','Prof. Claudio Aroucha');
+FILE_SCHEMA(('IFC4'));
+ENDSEC;
+
+DATA;
+#1=IFCPERSON('UFMA-E10','Lima, Ronaldy','Ronaldy',$,$,$,$,$);
+#2=IFCORGANIZATION('UFMA','Universidade Federal do Maranhao - Eng. Computacao',$,$,$);
+#3=IFCPERSONANDORGANIZATION(#1,#2,$);
+#4=IFCAPPLICATION(#2,'2026.2','CliniRede BIM Engine','CRB-01');
+#5=IFCOWNERHISTORY(#3,#4,$,.ADDED.,1764345600,$,$,1764345600);
+
+/* Unidades e Referencias */
+#10=IFCSIUNIT(*,.LENGTHUNIT.,$,.METRE.);
+#11=IFCSIUNIT(*,.AREAUNIT.,$,.SQUARE_METRE.);
+#12=IFCSIUNIT(*,.VOLUMEUNIT.,$,.CUBIC_METRE.);
+#13=IFCUNITASSIGNMENT((#10,#11,#12));
+#14=IFCPROJECT('2F9P0s$wz5e8OQh1K3uA8z',#5,'Projeto_Cabeamento_CliniRede','Infraestrutura de Telecomunicacoes e Eletrocalhas',$,$,$,(#15),#13);
+#15=IFCGEOMETRICREPRESENTATIONCONTEXT($,'Model',3,1.0E-05,#16,$);
+#16=IFCAXIS2PLACEMENT3D(#17,$,$);
+#17=IFCCARTESIANPOINT((0.,0.,0.));
+
+/* Sitio e Edificacao */
+#20=IFCSITE('3xM0mD$8b7iQ1Xz2W4uB9y',#5,'Terreno_CliniRede','Lote Comercial Sao Luis MA',$,#21,$,$,.ELEMENT.,(0,0,0),(0,0,0),0.,$,$);
+#21=IFCLOCALPLACEMENT($,#16);
+#22=IFCBUILDING('1aB2cD3eF4gH5iJ6kL7mN8',#5,'Edificio_Clinica_CliniRede','Edificacao Comercial de 2 Pavimentos',$,#23,$,$,.ELEMENT.,$,$,$);
+#23=IFCLOCALPLACEMENT(#21,#16);
+
+/* Pavimento Terreo (Z = 0.0m) */
+#30=IFCBUILDINGSTOREY('0a1b2c3d4e5f6g7h8i9j0k',#5,'Pavimento_Terreo','Piso Terreo - Consultorios e ER',$,#31,$,$,.ELEMENT.,0.0);
+#31=IFCLOCALPLACEMENT(#23,#16);
+
+/* Pavimento 1o Andar (Z = 3.5m) */
+#40=IFCBUILDINGSTOREY('1k0j9i8h7g6f5e4d3c2b1a',#5,'Pavimento_1_Andar','1o Pavimento - Administracao e TR',$,#41,$,$,.ELEMENT.,3.5);
+#41=IFCLOCALPLACEMENT(#23,#42);
+#42=IFCAXIS2PLACEMENT3D(#43,$,$);
+#43=IFCCARTESIANPOINT((0.,0.,3.5));
+
+/* Elementos de Infraestrutura de Telecomunicacoes (BIM MEP) */
+/* 1. Eletrocalha Principal Terreo (100x50mm no entreforro Z=3.0m) */
+#50=IFCCABLECARRIERSEGMENT('2CABLETRAY001TERREO',#5,'Eletrocalha_Corredor_Terreo','Eletrocalha Perfurada Galvanizada 100x50mm NBR 16415',$,#51,#53,$);
+#51=IFCLOCALPLACEMENT(#31,#52);
+#52=IFCAXIS2PLACEMENT3D(#54,$,$);
+#54=IFCCARTESIANPOINT((0.5,6.5,3.0));
+#53=IFCPRODUCTDEFINITIONSHAPE($,$,(#55));
+#55=IFCSHAPEREPRESENTATION(#15,'Body','SweptSolid',(#56));
+#56=IFCEXTRUDEDAREASOLID(#57,#16,#58,19.0);
+#57=IFCRECTANGLEPROFILEDEF(.AREA.,'Perfil_100x50',$,0.10,0.05);
+#58=IFCDIRECTION((1.,0.,0.));
+
+/* 2. Eletrocalha Principal 1o Andar (100x50mm no entreforro Z=3.0m acima da laje) */
+#60=IFCCABLECARRIERSEGMENT('2CABLETRAY002ANDAR1',#5,'Eletrocalha_Corredor_1Andar','Eletrocalha Perfurada Galvanizada 100x50mm NBR 16415',$,#61,#63,$);
+#61=IFCLOCALPLACEMENT(#41,#62);
+#62=IFCAXIS2PLACEMENT3D(#64,$,$);
+#64=IFCCARTESIANPOINT((0.5,6.5,3.0));
+#63=IFCPRODUCTDEFINITIONSHAPE($,$,(#65));
+#65=IFCSHAPEREPRESENTATION(#15,'Body','SweptSolid',(#66));
+#66=IFCEXTRUDEDAREASOLID(#57,#16,#58,19.0);
+
+/* 3. Gabinete Rack 42U na Sala ER (Terreo X=9.2, Y=8.8, Z=0.0) */
+#70=IFCELECTRICDISTRIBUTIONBOARD('3RACK42UER001MDF',#5,'Rack_Principal_42U_ER','Rack Fechado 19pol 42U x 800mm - Distribuidor BD/MC',$,#71,#73,$,.CONSUMERUNIT.);
+#71=IFCLOCALPLACEMENT(#31,#72);
+#72=IFCAXIS2PLACEMENT3D(#74,$,$);
+#74=IFCCARTESIANPOINT((9.2,8.8,0.0));
+#73=IFCPRODUCTDEFINITIONSHAPE($,$,(#75));
+#75=IFCSHAPEREPRESENTATION(#15,'Body','SweptSolid',(#76));
+#76=IFCEXTRUDEDAREASOLID(#77,#16,#78,2.0);
+#77=IFCRECTANGLEPROFILEDEF(.AREA.,'Perfil_Rack_800x600',$,0.80,0.60);
+#78=IFCDIRECTION((0.,0.,1.));
+
+/* 4. Gabinete Rack 24U na Sala TR (1o Andar X=9.2, Y=8.8, Z=0.0) */
+#80=IFCELECTRICDISTRIBUTIONBOARD('3RACK24UTR002IDF',#5,'Rack_Andar_24U_TR','Rack Fechado 19pol 24U x 600mm - Distribuidor FD',$,#81,#83,$,.CONSUMERUNIT.);
+#81=IFCLOCALPLACEMENT(#41,#82);
+#82=IFCAXIS2PLACEMENT3D(#84,$,$);
+#84=IFCCARTESIANPOINT((9.2,8.8,0.0));
+#83=IFCPRODUCTDEFINITIONSHAPE($,$,(#85));
+#85=IFCSHAPEREPRESENTATION(#15,'Body','SweptSolid',(#86));
+#86=IFCEXTRUDEDAREASOLID(#87,#16,#78,1.2);
+#87=IFCRECTANGLEPROFILEDEF(.AREA.,'Perfil_Rack_600x600',$,0.60,0.60);
+#78=IFCDIRECTION((0.,0.,1.));
+
+/* 5. Shaft Vertical de Telecomunicacoes (Prumada X=12.0, Y=8.5) */
+#90=IFCDUCTSEGMENT('4SHAFTVERT001PRUMADA',#5,'Shaft_Vertical_Telecom','Prumada Vertical com Selagem Firestop NBR 16415 Anexo C e D',$,#91,#93,$);
+#91=IFCLOCALPLACEMENT(#23,#92);
+#92=IFCAXIS2PLACEMENT3D(#94,$,$);
+#94=IFCCARTESIANPOINT((12.0,8.5,0.0));
+#93=IFCPRODUCTDEFINITIONSHAPE($,$,(#95));
+#95=IFCSHAPEREPRESENTATION(#15,'Body','SweptSolid',(#96));
+#96=IFCEXTRUDEDAREASOLID(#97,#16,#78,7.0);
+#97=IFCRECTANGLEPROFILEDEF(.AREA.,'Perfil_Shaft_400x200',$,0.40,0.20);
+
+/* Relacoes de Agregacao Espacial */
+#100=IFCRELAGGREGATES('0$Rel1',#5,$,$,#14,(#20));
+#101=IFCRELAGGREGATES('0$Rel2',#5,$,$,#20,(#22));
+#102=IFCRELAGGREGATES('0$Rel3',#5,$,$,#22,(#30,#40));
+#103=IFCRELCONTAINEDINSPATIALSTRUCTURE('0$RelContTerreo',#5,$,$,(#50,#70),#30);
+#104=IFCRELCONTAINEDINSPATIALSTRUCTURE('0$RelContAndar1',#5,$,$,(#60,#80),#40);
+#105=IFCRELCONTAINEDINSPATIALSTRUCTURE('0$RelContShaft',#5,$,$,(#90),#22);
+
+ENDSEC;
+END-ISO-10303-21;
