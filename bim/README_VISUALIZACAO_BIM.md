@@ -3,7 +3,7 @@
 Este projeto inclui a modelagem paramétrica aberta no padrão internacional **ISO 16739 (IFC4)** localizada no arquivo:
 📁 `bim/clinica_cabeamento.ifc`
 
-O modelo contém a geometria da edificação em 2 pavimentos (Térreo e 1º Andar), os gabinetes de rack (ER 42U e TR 24U), o shaft vertical de prumada com selagem corta-fogo e as eletrocalhas perfuradas galvanizadas suspensas no entreforro.
+O modelo contém lajes, paredes, portas, escadas e os 26 espaços dos dois pavimentos; os 69 pontos (57 `IfcOutlet`, 8 câmeras e 4 APs), cada um com identificação e comprimento do enlace no conjunto de propriedades `CliniRede_Enlace`; as eletrocalhas, os racks 42U e 24U, os nobreaks, os shafts SH-A e SH-B com selagem corta-fogo e os cabos de backbone. O arquivo foi validado com o IfcOpenShell (esquema IFC4 e regras EXPRESS) sem erros e é gerado por `scripts/gerar_plantas_e_bim.py`.
 
 ---
 
@@ -29,5 +29,6 @@ Para visualizar e navegar no modelo 3D sem precisar instalar programas pesados:
 
 Caso prefira instalar um software local:
 - **BIMvision (Windows):** Visualizador IFC gratuito e muito rápido ([https://bimvision.eu/](https://bimvision.eu/));
+- **Bonsai (Blender BIM):** permite consultar as propriedades de cada tomada ([https://bonsaibim.org/](https://bonsaibim.org/));
 - **FreeCAD com módulo BIM (Windows/Linux/Mac):** Software CAD/BIM livre e de código aberto ([https://www.freecad.org/](https://www.freecad.org/));
 - **Solibri Anywhere:** Visualizador de checagem e conferência de modelos IFC gratuito.

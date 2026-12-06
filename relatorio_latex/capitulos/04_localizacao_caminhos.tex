@@ -1,92 +1,92 @@
 \chapter{Localização dos Elementos Funcionais e Caminhos de Infraestrutura}
-\label{cap:localizacao_caminhos}
+\label{cap:localizacao}
 
-\section{Critérios de Posicionamento Espacial e Salas Técnicas}
-A determinação física das salas técnicas e das rotas de cabeamento da Clínica Médica CliniRede fundamenta-se nos preceitos da norma \textbf{ABNT NBR 16415:2021} (\textit{Caminhos e espaços para cabeamento estruturado}). 
-
-O posicionamento físico das salas técnicas foi planejado para atender aos seguintes objetivos de engenharia:
+\section{Critérios de Posicionamento das Salas Técnicas}
+A localização dos espaços e caminhos segue a ABNT NBR 16415:2021 \cite{abnt16415}. Os critérios adotados foram:
 \begin{enumerate}
-    \item \textbf{Centralidade Geométrica:} As salas técnicas (ER no pavimento térreo e TR no primeiro pavimento) foram alinhadas verticalmente e posicionadas na porção central da planta baixa da edificação. Isso garante que as rotas dos cabos horizontais irradiem simetricamente para as extremidades das salas, mantendo os enlaces mais longos em menos de 40 metros (amplamente inferior ao limite máximo normativo de 90 metros);
-    \item \textbf{Facilidade de Acesso e Segurança Operacional:} Ambas as salas técnicas localizam-se em áreas de circulação restrita, sem passagem de tubulações hidráulicas ou de esgoto predial sobre seus tetos (eliminando qualquer risco de infiltração líquida sobre os gabinetes de equipamentos sensíveis);
-    \item \textbf{Alinhamento Vertical de Prumada:} O alinhamento vertical direto entre a ER (Térreo) e a TR (1º Andar) permite a conexão vertical em shaft contínuo retilíneo, dispensando curvas intermediárias de 90° e protegendo o raio de curvatura mecânico das fibras ópticas e dos cabos Cat6A de backbone.
+    \item \textbf{Centralidade:} a NBR 16415 recomenda que a sala de telecomunicações fique o mais próximo possível do centro da área atendida e dos caminhos do edifício, como shafts (5.5), e que os espaços ocupem posição central em relação às áreas atendidas (5.11.1). A ER e a TR ocupam o trecho central da faixa norte da planta ($x$ = 8,0 a 11,5~m), junto ao corredor, o que limita o maior enlace a 26,2~m;
+    \item \textbf{Alinhamento vertical:} ER e TR têm a mesma projeção em planta e os shafts ficam dentro delas, como recomenda o Anexo~C (C.1~a)). A prumada é retilínea, sem curvas entre pavimentos;
+    \item \textbf{Restrições de 5.1.1:} as salas não ficam em rota de fuga nem em área sujeita a inundação, não há encanamento de água ou esgoto atravessando seu interior ou teto, e ambas ficam longe de fontes de interferência como quadros de força e equipamentos de radiologia, como recomenda 5.4.
 \end{enumerate}
 
-\section{Requisitos Físicos e Ambientais das Salas Técnicas (NBR 16415 Seção 5)}
-Em estrita conformidade com a NBR 16415:2021 (Seções 5.4 e 5.5), os espaços destinados aos distribuidores de telecomunicações foram providos dos seguintes parâmetros construtivos e ambientais:
+\section{Requisitos Físicos e Ambientais das Salas Técnicas}
+A Tabela~\ref{tab:salas} confronta os requisitos da NBR 16415:2021 com o que foi projetado para a ER (térreo) e a TR (1º andar).
 
-\begin{itemize}
-    \item \textbf{Sala de Equipamentos Principal (ER / MDF -- Térreo):}
-    \begin{itemize}
-        \item \textbf{Dimensões Físicas:} Área construída de 6,0~$\text{m}^2$ ($3,00\text{ m}\times 2,00\text{ m}$), com pé-direito livre mínimo de 2,60~m;
-        \item \textbf{Porta de Acesso:} Porta acústica corta-fogo com dimensões padronizadas de $0,90\text{ m}\times 2,10\text{ m}$, provida de fechadura eletromagnética de controle de acesso biométrico e abertura para o lado externo (180°), desobstruindo a rota de fuga em caso de sinistro;
-        \item \textbf{Piso e Paredes:} Piso com acabamento vinílico dissipativo antiestático e paredes em alvenaria pintadas com tinta acrílica lavável na cor clara, evitando acúmulo e desprendimento de poeira abrasiva;
-        \item \textbf{Controle de Climatização (HVAC):} Sistema dedicado de ar-condicionado tipo \textit{Split Inverter} operando em regime ininterrupto 24/7/365, calibrado para manter a temperatura do ambiente entre 18~°C e 24~°C e umidade relativa do ar entre 30\% e 55\% (conforme NBR 16415 Seção 5.11);
-        \item \textbf{Iluminação Operacional:} Nível de iluminamento mínimo de 500~lux medido a 1,0 metro acima do piso acabado, com luminárias LED blindadas conectadas a circuito elétrico de emergência.
-    \end{itemize}
-    
-    \item \textbf{Sala de Telecomunicações de Andar (TR / IDF -- 1º Andar):}
-    \begin{itemize}
-        \item \textbf{Dimensões Físicas:} Área de 4,0~$\text{m}^2$ ($2,00\text{ m}\times 2,00\text{ m}$), perfeitamente dimensionada para atender a área útil de 240~$\text{m}^2$ do piso;
-        \item \textbf{Controle Ambiental:} Sistema de exaustão mecânica e ar-condicionado de precisão mantendo temperatura de 20~°C a 25~°C;
-        \item \textbf{Infraestrutura Interna:} Espaço livre frontal e traseiro mínimo de 800~mm ao redor do Rack 24U para permitir intervenções ergonômicas de conectorização e manutenção de cabos.
-    \end{itemize}
-\end{itemize}
+{\small
+\begin{longtable}{@{}p{4.3cm} p{4.6cm} p{5.4cm}@{}}
+\caption{Verificação dos requisitos das salas que contêm distribuidores}\label{tab:salas}\\
+\toprule
+\textbf{Requisito} & \textbf{NBR 16415:2021} & \textbf{Projeto CliniRede (ER e TR)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Requisito} & \textbf{NBR 16415:2021} & \textbf{Projeto CliniRede (ER e TR)} \\
+\midrule
+\endhead
+Dimensões da sala & Recomendado mín. 3,0~m $\times$ 3,0~m (5.11.2) & 3,50~m $\times$ 4,50~m (15,75~$\text{m}^2$) \\
+Porta de acesso & Mín. 1,0~m $\times$ 2,10~m (5.1.3) & Porta P1 de 1,00~m $\times$ 2,10~m, com fechadura e controle de acesso, abrindo para o corredor \\
+Altura livre & Recomendado mín. 3,0~m até a estrutura do teto (5.11.2) & Sem forro: 3,35~m livres até a laje \\
+Iluminação & 500~lx no plano horizontal e 200~lx no vertical, a 1,0~m do piso (5.1.3) & Luminárias LED dimensionadas para 500~lx / 200~lx, com circuito de emergência \\
+Climatização & Controle de temperatura e umidade para a carga térmica instalada (5.1.3) & Ar-condicionado dedicado; faixa de projeto de 18~°C a 27~°C, compatível com as especificações dos ativos \\
+Piso e acabamentos & Piso antiestático; acabamentos claros; vedação contra pó e pragas (5.1.1) & Piso vinílico antiestático; paredes em cor clara; aberturas seladas \\
+Alimentação elétrica & Tomadas dedicadas em circuitos separados (5.5); ABNT NBR 5410 & Circuitos dedicados para os racks, PDUs com disjuntor e nobreak por sala \\
+Espaço ao redor do rack & Mín. 0,90~m nas faces com acesso; recomendado 1,2~m (5.11.4.2~c)) & 1,90~m à frente e 1,80~m atrás do rack (ER); 1,90~m e 2,00~m (TR) \\
+Altura do rack & Recomendado até 2,1~m (5.11.4.2~d)) & 42U $\approx$ 2,0~m (ER); 24U $\approx$ 1,2~m (TR) \\
+Uso exclusivo & Sala dedicada a telecomunicações (5.5) & Sem outros sistemas prediais no interior \\
+\bottomrule
+\end{longtable}}
 
-\section{Caminhos Horizontais: Eletrocalhas e Taxa de Ocupação (NBR 16415 Anexo B)}
-A distribuição dos cabos de rede pelas áreas de trabalho ocorre através de um sistema de \textbf{Eletrocalhas Perfuradas Galvanizadas a Fogo} de perfil $100\times 50\text{ mm}$ (largura $\times$ altura), suspensas no entreforro através de barras roscadas zincadas de 3/8" e suportes tipo balanço fixados na laje de concreto a cada 1,5 metros de distância. 
+\section{Caminhos Horizontais: Eletrocalhas e Eletrodutos}
+Em cada pavimento, uma eletrocalha perfurada galvanizada de 100~mm $\times$ 50~mm percorre o corredor no entreforro, a 3,00~m do piso, desde o fim da escada ($x$ = 2,8~m) até a fachada leste. Um ramal da mesma eletrocalha entra na sala técnica sobre a porta e chega ao topo do rack. A eletrocalha é suspensa por tirantes de 3/8" a cada 1,5~m e tem continuidade elétrica entre segmentos, ligada ao sistema de equipotencialização. O comprimento total é de cerca de 39~m nos dois pavimentos.
 
-Nas derivações secundárias para as salas e consultórios médicos, o cabeamento transita em eletrodutos flexíveis corrugados pesados de PEAD de 1 polegada (25~mm de diâmetro interno útil) embutidos nas paredes de drywall até as caixas de tomada 4x2 e 4x4.
+Do corredor até cada ambiente, os cabos seguem em eletrodutos de 25~mm pelo entreforro e descem embutidos nas paredes de \textit{drywall} até as caixas das TOs. Câmeras e pontos de acesso são atendidos diretamente do entreforro.
 
-\subsection{Cálculo Matemático da Taxa de Ocupação da Eletrocalha}
-O Anexo B da norma ABNT NBR 16415:2021 estabelece como requisito normativo obrigatório que a taxa inicial de ocupação transversal de eletrocalhas e canaletas fechadas não pode exceder \textbf{40\% da área útil}, reservando 60\% de folga para ventilação térmica dos condutores e futuras expansões de novos pontos.
-
-As equações normativas do Anexo B são expressas por:
+\subsection{Ocupação da Eletrocalha (Anexo B)}
+O Anexo~B da NBR 16415:2021 limita a ocupação de eletrocalhas a 40\% de sua capacidade, com as equações~(B.4) a (B.6) \cite{abnt16415}. A quantidade máxima de cabos é:
 \begin{align}
-    A_{ec} &= \frac{\pi \cdot (D_{ec})^2}{4} \label{eq:area_cabo} \\
-    A_{total\_cabos} &= Q_{mc} \cdot A_{ec} \label{eq:area_total_cabos} \\
-    Taxa_{ocupacao} &= \frac{A_{total\_cabos}}{A_{util\_eletrocalha}} \times 100\% \le 40\% \label{eq:taxa_ocupacao}
+A_{ie} &= L_{ie}\cdot H_{ie} \label{eq:aie}\\
+A_{ec} &= \frac{\pi \cdot D_{ec}^2}{4} \label{eq:aec}\\
+Q_{mc} &= 0{,}4\cdot\frac{A_{ie}}{A_{ec}} \label{eq:qmc}
 \end{align}
-onde:
-\begin{itemize}
-    \item $D_{ec}$ é o diâmetro externo nominal do cabo Cat6 U/UTP LSZH, correspondente a $6,0\text{ mm}$;
-    \item $A_{ec}$ é a área da seção transversal circular de um único cabo;
-    \item $Q_{mc}$ é a quantidade de cabos lançados no trecho principal mais carregado do caminho;
-    \item $A_{util\_eletrocalha}$ é a área da seção retangular interna da eletrocalha ($100\text{ mm} \times 50\text{ mm} = 5.000\text{ mm}^2$).
-\end{itemize}
+onde $L_{ie}$ e $H_{ie}$ são a largura e a altura internas da eletrocalha, $D_{ec}$ é o diâmetro externo do cabo e $Q_{mc}$, a quantidade máxima de cabos.
 
-Aplicando-se os valores de projeto:
+Para a eletrocalha de 100~mm $\times$ 50~mm e cabo Cat6 U/UTP com $D_{ec}$ = 6,0~mm (valor de catálogo):
 \begin{align*}
-    A_{ec} &= \frac{3,14159 \cdot (6,0\text{ mm})^2}{4} \approx 28,27\text{ mm}^2
+A_{ie} &= 100 \cdot 50 = 5\,000~\text{mm}^2\\
+A_{ec} &= \frac{\pi \cdot 6{,}0^2}{4} \approx 28{,}27~\text{mm}^2\\
+Q_{mc} &= 0{,}4 \cdot \frac{5\,000}{28{,}27} \approx 70{,}7 \;\Rightarrow\; 70~\text{cabos}
 \end{align*}
 
-Considerando o trecho de maior densidade no 1º Andar, onde convergem os $Q_{mc} = 36$ cabos horizontais do pavimento:
-\begin{align*}
-    A_{total\_cabos} &= 36 \cdot 28,27\text{ mm}^2 \approx 1.017,72\text{ mm}^2
-\end{align*}
+O trecho mais carregado é o ramal de entrada da TR, por onde passam os 36 cabos do 1º andar. A ocupação nesse trecho é:
+\[
+\text{Ocupação} = \frac{36 \cdot 28{,}27}{5\,000}\times 100\% \approx 20{,}35\% \le 40\%
+\]
 
-Calculando-se a taxa percentual de ocupação transversal da eletrocalha:
-\begin{align*}
-    Taxa_{ocupacao} &= \frac{1.017,72\text{ mm}^2}{5.000,00\text{ mm}^2} \times 100\% = 20,35\%
-\end{align*}
+O trecho atende ao limite normativo e ainda comporta mais 34 cabos de 6,0~mm.
 
-Como $20,35\% < 40,0\%$, comprova-se que a infraestrutura atende com folga ao requisito da NBR 16415:2021, garantindo uma capacidade residual de expansão de aproximadamente \textbf{79,6\%} na seção útil da eletrocalha para ampliações futuras de tecnologias e pontos de rede.
+\subsection{Ocupação dos Eletrodutos de Derivação}
+Pelas equações do item~B.1, um eletroduto de 25~mm de diâmetro interno ($A_{ie} \approx 490{,}9~\text{mm}^2$) comporta $0{,}4 \cdot 490{,}9 / 28{,}27 \approx 6{,}9$, ou seja, \textbf{6 cabos} de 6,0~mm. Nenhuma derivação deste projeto leva mais de 4 cabos.
 
-\section{Prumada Vertical: Shafts e Selagem Corta-Fogo (\textit{Firestop})}
-A interligação física vertical entre o Térreo e o 1º Andar se dá através de um \textbf{Shaft Exclusivo de Telecomunicações}, dimensionado com seção de $400\times 200\text{ mm}$ em alvenaria com portas de inspeção metálicas corta-fogo, atendendo às recomendações do Anexo C da NBR 16415:2021.
+\section{Prumada: Shafts e Selagem Corta-Fogo}
+\subsection{Dimensionamento dos Shafts (Anexo C)}
+A Tabela~C.1 da NBR 16415:2021 recomenda, para área útil de piso de até 600~$\text{m}^2$, \textbf{dois shafts de 200~mm $\times$ 600~mm por piso} \cite{abnt16415}. O projeto adota os shafts SH-A e SH-B, com essas dimensões, alinhados verticalmente junto à parede norte da ER e da TR. O SH-A recebe o backbone atual, em leito vertical de 200~mm, com os cabos fixados por abraçadeiras de velcro; o SH-B fica reservado para expansão e para um eventual segundo caminho de backbone. A Figura~\ref{fig:corte_prumada} mostra o corte esquemático da prumada.
 
-Dentro do shaft corre um leito de cabos metálico vertical perfurado de 200~mm de largura, no qual os cabos ópticos OM3 e os cabos de contingência Cat6A de backbone são fixados a cada 30~cm através de abraçadeiras de tiras de velcro (\textit{hook-and-loop}), prevenindo o esmagamento das fibras ópticas e a deformação mecânica do par trançado.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{figuras/corte_prumada.png}
+    \caption{Corte esquemático da prumada de backbone entre a ER e a TR}
+    \label{fig:corte_prumada}
+    \fonte{Elaborado pelos autores.}
+\end{figure}
 
-\subsection{Sistema Corta-Fogo (\textit{Firestopping} -- NBR 16415 Anexo D)}
-Para preservar a compartimentação de incêndio predial exigida pelo Corpo de Bombeiros e pela NBR 16415 (Anexo D), todas as aberturas de passagem de cabos entre as lajes de concreto dos pavimentos recebem tratamento passivo de selagem corta-fogo (*firestop*):
+\subsection{Sistema Corta-Fogo (Anexo D)}
+O Anexo~D da NBR 16415:2021 estabelece que todas as aberturas, perfurações e cortes para passagem de caminhos devem impedir a propagação de fogo e gases tóxicos \cite{abnt16415}. As duas aberturas dos shafts na laje do 1º andar e as passagens das eletrocalhas pelas paredes das salas técnicas recebem selagem com massa intumescente e travesseiros corta-fogo. O tempo de resistência ao fogo da selagem deve ser, no mínimo, igual ao do elemento atravessado, conforme as exigências do Corpo de Bombeiros. A selagem é refeita a cada novo lançamento de cabos.
+
+\section{Separação entre Telecomunicações e Energia}
+A NBR 16415:2021, em 6.1, exige separação entre os caminhos de cabeamento estruturado e os de energia elétrica, por meio de barreiras ou de distanciamento, mantida ao longo de todo o caminho \cite{abnt16415}. No projeto:
 \begin{itemize}
-    \item Aplicação de argamassa intumescente e bolsas flexíveis corta-fogo (*firestop pillows*) testadas conforme norma ASTM E814 / UL 1479 para tempo de resistência ao fogo de 2 horas (TRRF 120 minutos);
-    \item Em caso de elevação térmica extrema ou combustão, o material elastomérico intumescente expande-se em até 20 vezes o seu volume original, vedando integralmente os interstícios entre os cabos e a parede do shaft, impedindo a passagem vertical de chamas, gases tóxicos e fumaça de um pavimento para o outro.
-\end{itemize}
-
-\section{Segregação e Mitigação de Interferência Eletromagnética (EMI)}
-Para prevenir o acoplamento de ruídos eletromagnéticos provenientes de circuitos elétricos de potência (motores de ar-condicionado, bombas de vácuo do laboratório e circuitos de iluminação), foram implementadas as seguintes distâncias de segurança física:
-\begin{itemize}
-    \item \textbf{Afastamento Mínimo em Rota Paralela:} Afastamento mínimo contínuo de \textbf{200~mm (20~cm)} entre a eletrocalha de telecomunicações e quaisquer eletrocalhas ou eletrodutos de energia elétrica não blindados operando em 127/220~V;
-    \item \textbf{Cruzamento Perpendicular:} Sempre que o cruzamento entre as infraestruturas de dados e de potência for estritamente inevitável no entreforro, este é executado obrigatoriamente em ângulo reto de \textbf{90°}, reduzindo ao mínimo a área de acoplamento de indutância mútua entre os condutores;
-    \item \textbf{Aterramento e Equipotencialização:} Todas as seções metálicas das eletrocalhas, suportes e gabinetes de rack são unidas por cordoalhas flexíveis de cobre estanhado de $16\text{ mm}^2$ e aterradas à barra TGB (\textit{Telecommunications Grounding Busbar}), garantindo continuidade elétrica e escoamento imediato de correntes induzidas e estáticas.
+    \item a eletrocalha de telecomunicações é exclusiva e mantém \textbf{afastamento de projeto de 200~mm} das eletrocalhas e eletrodutos de energia não blindados no entreforro;
+    \item os cruzamentos inevitáveis com caminhos de energia são feitos a 90°;
+    \item nos racks, os cabos de dados e os cordões de energia das PDUs seguem por lados opostos (5.11.4.3~g));
+    \item eletrocalhas, leitos e racks são ligados ao barramento de equipotencialização de telecomunicações (TGB/TMGB), conforme a ABNT NBR 17040 \cite{abnt17040}.
 \end{itemize}

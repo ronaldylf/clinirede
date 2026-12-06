@@ -1,24 +1,30 @@
 \chapter{Considerações Finais}
 \label{cap:consideracoes_finais}
 
-\section{Síntese dos Resultados Técnicos e Normativos}
-O presente trabalho apresentou o desenvolvimento integral do projeto de engenharia de infraestrutura de telecomunicações e cabeamento estruturado para a edificação comercial da \textbf{Clínica Médica CliniRede}, em conformidade rigorosa com os requisitos da disciplina de Redes de Computadores e Comunicação de Dados da Universidade Federal do Maranhão (UFMA).
+\section{Síntese dos Resultados}
+Este trabalho apresentou o projeto de cabeamento estruturado e de caminhos e espaços de telecomunicações da Clínica Médica CliniRede, uma edificação comercial de dois pavimentos e 480~$\text{m}^2$, com 69 pontos de telecomunicações. Os sete tópicos solicitados foram desenvolvidos com base nas normas ABNT NBR 14565:2025 \cite{abnt14565} e ABNT NBR 16415:2021 \cite{abnt16415}. Os principais resultados de conformidade são:
 
-Ao longo dos capítulos, foram contemplados com rigor matemático e rastreabilidade conceitual todos os 7 tópicos exigidos pela ementa acadêmica, fundamentando cada decisão nas normas brasileiras vigentes:
-\begin{enumerate}
-    \item \textbf{ABNT NBR 14565:2025:} Adoção da topologia estrela hierárquica centrada na Sala de Equipamentos (ER / BD) e Sala de Telecomunicações (TR / FD); emprego de cabeamento horizontal balanceado Categoria 6 U/UTP com capa LSZH (retardante a chamas e livre de halogênios); garantia de comprimentos de enlace permanente inferiores a 40 metros (largamente abaixo do teto de 90 metros); backbone híbrido redundante de alta velocidade composto por enlace óptico multimodo OM3 (6 fibras, 10G) e contingência em cobre Cat6A; e padronização da terminação em T568A;
-    \item \textbf{ABNT NBR 16415:2021:} Dimensionamento espacial, físico e ambiental das salas técnicas (climatização ininterrupta, controle de umidade, portas corta-fogo de 0,90~m com abertura externa e iluminação de 500 lux); dimensionamento das eletrocalhas perfuradas galvanizadas suspensas com taxa de ocupação inicial de \textbf{20,35\%} (atendendo ao limite de 40\% do Anexo B); prumada vertical em shaft exclusivo de $400\times 200\text{ mm}$ com tratamento de selagem corta-fogo (*firestopping* TRRF 120 min conforme Anexo D); e garantia de afastamento físico mínimo de 20~cm em relação aos circuitos elétricos de potência para imunidade eletromagnética.
-\end{enumerate}
-
-\section{Escalabilidade e Análise do Ciclo de Vida Útil}
-A infraestrutura passiva projetada confere à edificação uma expectativa de vida útil operacional superior a \textbf{15 anos}, assegurando capacidade de suportar evoluções tecnológicas futuras sem necessidade de substituição de dutos ou quebra de alvenaria:
 \begin{itemize}
-    \item \textbf{Folga Residual em Caminhos:} A taxa de ocupação das eletrocalhas principais preserva aproximadamente \textbf{79,6\%} de espaço livre na seção transversal, permitindo a passagem futura de novos cabos de dados para novos equipamentos de telemedicina ou sensores IoT;
-    \item \textbf{Reserva em Patch Panels:} A especificação de 96 portas em patch panels para 69 pontos ativos oferece \textbf{28,1\%} de portas sobressalentes pré-instaladas nos racks;
-    \item \textbf{Flexibilidade do Backbone Óptico:} O cabo óptico OM3 de 6 fibras possibilita upgrade de velocidade para 25GBASE-SR ou 40GBASE-SR por meio de agregação de canais ou multiplexação por comprimento de onda, atendendo a demandas futuras de imagens médicas tridimensionais de altíssima resolução.
+    \item \textbf{Estrutura e elementos funcionais (NBR 14565):} hierarquia BD $\rightarrow$ FD $\rightarrow$ TO, com o FD do térreo combinado ao BD na sala de equipamentos; duas TOs por área de trabalho (5.6.5.1); cabeamento horizontal Cat6 U/UTP (Classe~E); interconexão nos distribuidores (5.4.3); configuração T568A uniforme (10.7.1); identificação permanente de todas as TOs e portas;
+    \item \textbf{Comprimentos:} todos os 69 enlaces foram calculados individualmente no modelo. O maior tem 26,2~m, contra o limite de 90~m, e a média é de 19,9~m;
+    \item \textbf{Backbone de edifício:} seis fibras OM3 (10GBASE-SR) mais quatro cabos Cat6A de contingência, no shaft SH-A;
+    \item \textbf{Espaços (NBR 16415):} ER e TR com 3,50~m $\times$ 4,50~m, porta de 1,00~m $\times$ 2,10~m, 3,35~m de altura livre, iluminação de 500/200~lx, climatização dedicada e áreas livres acima de 0,90~m ao redor dos racks;
+    \item \textbf{Caminhos (NBR 16415):} eletrocalha de 100~mm $\times$ 50~mm com ocupação máxima de 20,35\% (limite de 40\% do Anexo~B), eletrodutos de derivação com no máximo 4 cabos (limite de 6), dois shafts de 200~mm $\times$ 600~mm conforme a Tabela~C.1 e selagem corta-fogo em todas as passagens (Anexo~D);
+    \item \textbf{BIM:} modelo IFC4 aberto, validado sem erros, do qual são extraídas as plantas, as vistas 3D e a tabela de enlaces.
 \end{itemize}
 
-\section{Viabilidade Financeira e Considerações da Equipe}
-A análise de custos demonstrou a total viabilidade econômico-financeira do empreendimento, totalizando um investimento global de \textbf{R\$~52.266,00}, dos quais R\$~37.581,00 correspondem a materiais de primeira linha (Furukawa, Legrand, APC/Schneider) e R\$~14.685,00 a serviços técnicos de engenharia e mão de obra especializada. O custo unitário resultante de aproximadamente \textbf{R\$~757,48 por ponto de rede certificado com scanner Fluke DSX} posiciona a solução em patamar altamente competitivo para o segmento de saúde privada de médio porte.
+\section{Capacidade de Expansão}
+A infraestrutura passiva comporta crescimento sem obra civil:
+\begin{itemize}
+    \item 27 portas livres nos patch panels (28,1\%);
+    \item capacidade para mais 34 cabos no trecho mais carregado da eletrocalha;
+    \item shaft SH-B inteiramente livre para um segundo caminho de backbone;
+    \item fibras OM3 com folga de alcance para futuras interfaces de maior taxa.
+\end{itemize}
 
-A realização deste projeto consolidou a aplicação prática dos conceitos teóricos de camadas de rede, propagação de sinais eletromagnéticos, atenuação, diafonia e normas ABNT estudados sob a orientação do Professor Msc. Cláudio Aroucha. A Equipe 10 (Ronaldy Lima França, Luã Coimbra Santiago Saunders e Felipe Augusto Sousa de Almada) conclui o trabalho com a certeza de ter concebido um projeto executivo robusto, seguro, normatizado e plenamente apto para implantação física real.
+\section{Viabilidade e Limitações}
+O investimento estimado, com a rede em funcionamento, é de R\$ 94.970,82: R\$ 78.630,82 em materiais e equipamentos, dos quais R\$ 31.055,62 são ativos, e R\$ 16.340,00 em mão de obra e serviços. Isso equivale a cerca de R\$ 1.376,39 por ponto; somente a infraestrutura passiva com os serviços de cabeamento sai por cerca de R\$ 890,08 por ponto. Cerca de 71\% do valor tem fonte identificada, em lojas nacionais e na composição SINAPI 97238, consultadas entre 03 e 06/12/2026. O restante, sobretudo racks, acessórios e mão de obra, é estimativa e deve ser confirmado por cotação. Ficam fora do orçamento os equipamentos terminais, os servidores, as licenças e as obras civis listados no Capítulo~\ref{cap:orcamento}.
+
+Por se tratar de um estudo de caso hipotético, o leiaute arquitetônico foi definido pela equipe. Em um projeto real, as posições das salas técnicas, dos shafts e das tomadas devem ser compatibilizadas com os projetos de arquitetura, estrutura, elétrica, climatização e gases medicinais. O modelo IFC entregue facilita justamente essa compatibilização.
+
+O desenvolvimento do projeto permitiu aplicar, em um caso concreto, os conceitos de meios de transmissão, topologias e normalização estudados na disciplina de Redes de Computadores e Comunicação de Dados \cite{tanenbaum2021,kurose2021,soares1995}.

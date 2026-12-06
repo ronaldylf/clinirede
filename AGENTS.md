@@ -23,8 +23,8 @@ O **CliniRede** é um projeto de engenharia de infraestrutura de telecomunicaç�
 
 ### Características da Edificação:
 - **Área Total:** ~480 m² dividida em 2 pavimentos (240 m² no Térreo + 240 m² no 1º Andar).
-- **Térreo:** Recepção geral, triagem, 4 consultórios médicos, 2 salas de exames, laboratório de coleta rápida, sanitários, copa e a **Sala de Equipamentos Principal (ER / MDF)** com Rack 42U, servidores de prontuário eletrônico e entrada de facilidades (EF) da operadora.
-- **1º Andar:** Consultórios 5 a 8, faturamento/financeiro, diretoria, suporte de TI, sala de reuniões/telemedicina e a **Sala de Telecomunicações de Andar (TR / IDF)** com Rack 24U.
+- **Térreo:** Recepção geral, triagem, 4 consultórios médicos, 2 salas de exames, laboratório de coleta e a **Sala de Equipamentos (ER, 3,50 × 4,50 m, BD + FD do térreo)** com Rack 42U, servidores de prontuário eletrônico e entrada de facilidades (EF) da operadora.
+- **1º Andar:** Consultórios 5 a 8, faturamento/financeiro, diretoria, suporte de TI, sala de reuniões/telemedicina e a **Sala de Telecomunicações de Andar (TR, 3,50 × 4,50 m, FD)** com Rack 24U.
 
 ---
 
@@ -32,7 +32,7 @@ O **CliniRede** é um projeto de engenharia de infraestrutura de telecomunicaç�
 
 Todo o dimensionamento, topologia e caminhos físicos baseiam-se estritamente nas normas brasileiras vigentes disponibilizadas no repositório:
 1. **ABNT NBR 14565:2025** (*Cabeamento estruturado para edifícios comerciais*):
-   - Topologia estrela hierárquica (Distribuidor de Edifício BD/MC na ER $\leftrightarrow$ Distribuidor de Piso FD no TR $\leftrightarrow$ Tomadas TO nas Áreas de Trabalho WA).
+   - Topologia estrela hierárquica (Distribuidor de Edifício BD (combinado ao FD do térreo) na ER $\leftrightarrow$ Distribuidor de Piso FD no TR $\leftrightarrow$ Tomadas TO nas Áreas de Trabalho WA).
    - Cabeamento horizontal em par trançado balanceado Categoria 6 U/UTP (LSZH, 100% cobre).
    - Limite físico: máximo de 90 m para enlace permanente + 10 m de cordões (total máximo de 100 m de canal).
    - Backbone vertical redundante: enlace óptico multimodo OM3 (6 fibras) + contingência em cobre Cat6A interligando ER e TR.

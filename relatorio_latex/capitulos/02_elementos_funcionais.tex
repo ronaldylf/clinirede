@@ -2,55 +2,62 @@
 \label{cap:elementos_funcionais}
 
 \section{Definição e Enquadramento Normativo}
-Em conformidade com a norma \textbf{ABNT NBR 14565:2025} (Seção 5 -- \textit{Estrutura do sistema de cabeamento estruturado}), um sistema de cabeamento para edifícios comerciais é composto por um conjunto estruturado de subsistemas funcionais e elementos de interconexão padronizados. 
+A ABNT NBR 14565:2025, em 5.2, define os elementos funcionais de um sistema de cabeamento estruturado para edifícios comerciais: distribuidor de campus (CD), backbone de campus, distribuidor de edifício (BD), backbone de edifício, distribuidor de piso (FD), cabeamento horizontal, ponto de consolidação (CP, opcional) e tomada de telecomunicações (TO) \cite{abnt14565}. Esses elementos são agrupados nos subsistemas descritos em 5.3. Como a CliniRede é um único edifício, não há CD nem backbone de campus; o projeto utiliza BD, backbone de edifício, dois FDs, cabeamento horizontal e TOs, sem ponto de consolidação.
 
-Neste projeto de engenharia para a Clínica Médica CliniRede, cada um dos elementos funcionais foi especificado atendendo a critérios de imunidade a ruídos, segurança humana em caso de incêndio (retardância a chamas e baixa emissão de fumaça), taxa de transmissão em padrão Gigabit Ethernet / 10GBASE-T e confiabilidade operacional contínua.
+Os espaços que abrigam esses elementos (sala de equipamentos, sala de telecomunicações, entrada de facilidades e área de trabalho) e seus caminhos são especificados conforme a ABNT NBR 16415:2021 \cite{abnt16415}.
 
-\section{Área de Trabalho (WA -- \textit{Work Area})}
-A Área de Trabalho estende-se a partir da Tomada de Telecomunicações (TO) até os equipamentos terminais dos usuários (estações de trabalho, computadores, telefones VoIP, impressoras térmicas, workstations médicas e câmeras IP).
-
-\begin{itemize}
-    \item \textbf{Tomadas de Telecomunicações (TO):} Conectores modulares fêmea do tipo Keystone Jack RJ-45 de 8 vias, Categoria 6 (Classe E de transmissão, operando em frequências de até 250~MHz conforme a NBR 14565:2025 Seção 10). Os corpos dos conectores são fabricados em termoplástico de alto impacto e contam com contatos de fósforo-bronze banhados a 50~$\mu\text{in}$ de ouro, garantindo mais de 750 ciclos de inserção sem degradação do sinal elétrico;
-    \item \textbf{Espelhos e Caixas de Saída:} Espelhos frontais modulares 4x2 e 4x4 polegadas em policarbonato antichama com porta-etiquetas transparente para identificação alfanumérica indelével (conforme NBR 14565 Seção 12);
-    \item \textbf{Cordões de Área de Trabalho (\textit{Work Area Cords}):} Patch cords flexíveis balanceados Categoria 6 U/UTP de 4 pares, condutores 24~AWG flexíveis em 100\% cobre eletrolítico, capas termoplásticas LSZH na cor cinza, com comprimento padrão de 2,5 metros.
-\end{itemize}
-
-\section{Cabeamento Horizontal (\textit{Horizontal Cabling})}
-O subsistema de cabeamento horizontal interliga o Distribuidor de Piso (FD -- \textit{Floor Distributor}) localizado no Armário de Telecomunicações até cada uma das Tomadas de Telecomunicações nas Áreas de Trabalho.
+\section{Área de Trabalho e Tomadas de Telecomunicações}
+A área de trabalho vai da TO até o equipamento terminal (computador, telefone IP, impressora, câmera ou ponto de acesso). O equipamento terminal não faz parte do escopo da norma.
 
 \begin{itemize}
-    \item \textbf{Meio Físico:} Cabo balanceado de par trançado Categoria 6 de 4 pares, não blindado (U/UTP), condutores sólidos de cobre nú 23~AWG, isolamento em polietileno de alta densidade e elemento central separador plástico cruciforme (\textit{cross filler}), minimizando os efeitos deletérios da paradiafonia (\textit{NEXT -- Near-End Crosstalk});
-    \item \textbf{Comportamento frente ao Fogo:} Todos os cabos horizontais adotam capa externa com classificação \textbf{LSZH} (\textit{Low Smoke Zero Halogen}), com retardância à chama e ausência de emissão de gases halogênicos tóxicos e corrosivos, conforme exigência mandatória da NBR 14565:2025 e ABNT NBR 14705 para edificações comerciais de saúde com fluxo coletivo de pessoas;
-    \item \textbf{Limitações Físicas de Distância:} A NBR 14565:2025 estipula que o comprimento máximo do Enlace Permanente (\textit{Permanent Link}) não pode exceder \textbf{90,0 metros}, aos quais se somam no máximo \textbf{10,0 metros} de cordões de manobra combinados (patch cord de rack + patch cord de área de trabalho), totalizando o canal máximo de \textbf{100,0 metros}. No projeto da CliniRede, devido ao posicionamento centralizado das salas técnicas, a maior distância de enlace permanente horizontal no pavimento térreo é de 34,2~m e no primeiro pavimento é de 38,5~m, operando com uma margem de segurança física de mais de 57\% em relação ao teto normativo.
+    \item \textbf{Tomadas de telecomunicações (TO):} conectores fêmea RJ-45 de 8 vias (\textit{keystone}) Categoria~6, que formam canais Classe~E, especificados até 250~MHz \cite{abnt14565}. Instalação em caixas 4$\times$2 a 0,30~m do piso acabado, em partes fixas da construção, conforme 5.11.3.2 da NBR 16415;
+    \item \textbf{Espelhos:} espelhos de 2 posições com porta-etiqueta. Cada TO recebe identificação permanente e visível ao usuário, exigência de 5.6.5.1~d) da NBR 14565:2025, no formato \texttt{Pavimento-Painel-Porta} (por exemplo, \texttt{T-PP1-05}), igual à identificação da porta correspondente no patch panel;
+    \item \textbf{Patch cords de área de trabalho:} cordões Cat6 U/UTP de 4 pares, capa LSZH, com 2,5~m.
 \end{itemize}
 
-\section{Armário de Telecomunicações (TR -- \textit{Telecommunications Room})}
-O Armário de Telecomunicações do 1º Andar abriga o Distribuidor de Piso (FD) responsável pelo atendimento aos 36 pontos deste pavimento:
+\section{Cabeamento Horizontal}
+O subsistema de cabeamento horizontal liga o distribuidor de piso de cada pavimento a cada TO do mesmo pavimento, em topologia estrela.
+
 \begin{itemize}
-    \item \textbf{Gabinete/Rack de Telecomunicações:} Rack fechado de piso padrão 19 polegadas de 24U de altura útil por 600~mm de profundidade, com estrutura soldada em aço SAE 1020 de 1,5~mm de espessura, portas ventiladas com visor em acrílico, fechadura com chave e sistema duplo de exaustão forçada de teto;
-    \item \textbf{Patch Panels de Conexão:} Dois módulos de Patch Panel Categoria 6 de 24 portas RJ-45 de 1U cada, padrão 19 polegadas, com contatos traseiros padrão 110~IDC (\textit{Insulation Displacement Contact}) e régua traseira de ancoragem e alívio mecânico de tensão dos cabos;
-    \item \textbf{Organizadores de Cabos:} Organizadores horizontais de 1U com tampa removível e guias verticais laterais com fendas para roteamento ordenado dos patch cords;
-    \item \textbf{Distribuidor Interno Óptico (DIO):} Um módulo DIO 19" 1U abrigando a terminação do cabo óptico de backbone proveniente da ER.
+    \item \textbf{Meio físico:} cabo balanceado Categoria~6 U/UTP de 4 pares, condutores sólidos de cobre 23~AWG e separador central em cruz, que reduz a diafonia (NEXT);
+    \item \textbf{Comportamento frente à chama:} a classificação dos cabos internos de telecomunicações quanto ao comportamento frente à chama é dada pela ABNT NBR 14705 \cite{abnt14705}. Por se tratar de um estabelecimento de saúde, com circulação de pacientes, adotou-se, por decisão de projeto (e não por exigência da NBR 14565), cabo com capa LSZH, de baixa emissão de fumaça e livre de halogênios, com classificação de chama compatível com a NBR 14705;
+    \item \textbf{Comprimentos:} o comprimento físico do cabo horizontal não pode exceder 90~m \cite[8.2.2.3]{abnt14565}, e o canal completo, com até 10~m de cordões, fica limitado a 100~m. Os comprimentos de todos os 69 enlaces foram calculados pelo percurso real no modelo BIM (Apêndice~A), já incluindo as reservas técnicas. O maior enlace tem 26,2~m (térreo) e o maior do 1º andar tem 25,6~m, ou seja, menos de 30\% do limite normativo. O comprimento médio é de 19,9~m.
 \end{itemize}
 
-\section{Cabeamento de Backbone (\textit{Backbone Cabling})}
-O subsistema de backbone (distribuição principal de edifício) provê a interconexão de alto desempenho entre a Sala de Equipamentos (ER) no pavimento térreo e a Sala de Telecomunicações (TR) no pavimento superior. Para garantir máxima confiabilidade e tolerância a falhas na infraestrutura médica, foi projetado um \textbf{Backbone Híbrido Redundante}:
+\section{Distribuidores de Piso e Sala de Telecomunicações (TR)}
+A sala de telecomunicações do 1º andar abriga o FD que atende aos 36 pontos desse pavimento, conforme 5.6.7 da NBR 14565:2025 e 5.5 da NBR 16415:2021:
+\begin{itemize}
+    \item \textbf{Rack:} rack fechado de piso 19" com 24U e 600~mm de profundidade, porta com fechadura e ventilação forçada;
+    \item \textbf{Switch:} switch de 48 portas PoE+ com 4 portas SFP+ 10G (TP-Link SG3452XP), ligado ao switch da ER por dois enlaces 10GBASE-SR agregados;
+    \item \textbf{Patch panels:} dois patch panels Cat6 de 24 portas (1U), com terminação traseira 110 IDC, totalizando 48 portas para 36 enlaces;
+    \item \textbf{Backbone:} um distribuidor interno óptico (DIO) de 1U para a terminação das fibras e um patch panel modular para os quatro enlaces Cat6A de contingência;
+    \item \textbf{Organização:} organizadores horizontais de 1U e guias verticais de cabos.
+\end{itemize}
+
+No térreo, o FD que atende aos 33 pontos do pavimento está fisicamente combinado com o BD, no mesmo rack da sala de equipamentos. Essa combinação é admitida pela NBR 14565:2025, segundo a qual a sala de equipamentos pode conter mais de um distribuidor \cite[5.6.7]{abnt14565}.
+
+\section{Cabeamento de Backbone de Edifício}
+O backbone de edifício liga o BD (térreo) ao FD do 1º andar pelo shaft SH-A. Foi adotado um backbone com dois meios, para tolerância a falhas:
 
 \begin{enumerate}
-    \item \textbf{Enlace Óptico Primário:} Cabo óptico subterrâneo/interno do tipo \textit{Tight Buffer} multimodo com 6 fibras de índice gradual categoria \textbf{OM3} (núcleo de 50~$\mu\text{m}$ e casca de 125~$\mu\text{m}$, otimizado para laser VCSEL a 850~nm). O enlace multimodo OM3 suporta taxas de transmissão de 10~Gbps (10GBASE-SR) em distâncias de até 300~m, oferecendo imunidade eletromagnética total e largura de banda abundante para o tráfego dos sistemas médicos. O cabo é conectorizado através de conectores ópticos padrão \textbf{LC Duplex} polimento UPC em pig-tails conectorizados por fusão por arco voltaico dentro dos DIOs;
-    \item \textbf{Enlace em Cobre Secundário (Contingência):} Feixe de 4 lances de cabo de 4 pares trançados balanceados Categoria 6A F/UTP (blindagem geral em fita de alumínio/poliéster) de 500~MHz, permitindo conectividade redundante imediata a 10~Gbps em caso de intervenção técnica ou manutenção preventiva no enlace de fibra óptica.
+    \item \textbf{Enlace óptico principal:} cabo óptico interno \textit{tight buffer} com 6 fibras multimodo OM3 (50/125~$\mu$m), adequado a 10GBASE-SR. As fibras são terminadas por fusão em \textit{pigtails} LC duplex, acomodados nos DIOs das duas salas. Com cerca de 19~m de comprimento, o enlace fica muito abaixo do alcance de 300~m do 10GBASE-SR em OM3;
+    \item \textbf{Enlace metálico de contingência:} quatro cabos Categoria~6A F/UTP (Classe~E\textsubscript{A}, 500~MHz), terminados em conectores Cat6A blindados nos dois distribuidores, que permitem manter a interligação a 10~Gbit/s durante manutenção no enlace óptico.
 \end{enumerate}
 
-\section{Sala de Equipamentos (ER -- \textit{Equipment Room})}
-Localizada no pavimento térreo em área de 6,0~$\text{m}^2$ ($3,0\times 2,0$~m), a ER abriga o Distribuidor de Edifício (BD -- \textit{Building Distributor}), também denominado Main Cross-Connect (MC):
+O cabo óptico e os cabos Cat6A devem ter classificação de chama adequada à instalação em prumada, conforme a ABNT NBR 14705 \cite{abnt14705}.
+
+\section{Sala de Equipamentos (ER)}
+A sala de equipamentos fica no térreo, com 3,50~m $\times$ 4,50~m (15,75~$\text{m}^2$), dimensões superiores ao mínimo recomendado de 3,0~m $\times$ 3,0~m da NBR 16415:2021, 5.11.2 \cite{abnt16415}. Ela abriga o BD e o FD do térreo:
 \begin{itemize}
-    \item \textbf{Rack Principal 19" 42U:} Rack metálico fechado de piso de 42 unidades de altura útil e 800~mm de profundidade, provido de portas teladas perfuradas colmeia (65\% de ventilação frontal e traseira), abrigando os patch panels horizontais do térreo (2x 24 portas Cat6), DIO óptico do backbone, switch core gerenciável L3, servidores de aplicação do Prontuário Eletrônico e roteador/firewall UTM de borda;
-    \item \textbf{Unidade de Alimentação Ininterrupta (UPS / Nobreak):} Nobreak senoidal de dupla conversão online (\textit{Pure Sine Wave}) de 3,0~kVA bivolt, com banco de baterias seladas VRLA e interface de gerência SNMP, garantindo autonomia de 45 minutos aos ativos da rede em caso de blecaute na rede elétrica da concessionária.
+    \item \textbf{Rack principal:} rack fechado de piso 19" com 42U, 600~mm $\times$ 800~mm, com dois patch panels Cat6 de 24 portas (48 portas para 33 enlaces), DIO de backbone, switch de 48 portas PoE+ com 4 portas SFP+ 10G (TP-Link SG3452XP), firewall de borda (FortiGate 40F), gravador do CFTV e espaço para os servidores do PEP/PACS;
+    \item \textbf{Energia:} nobreak senoidal \textit{on-line} de 3,0~kVA com gerência SNMP, dimensionado para autonomia de projeto de 45~minutos dos ativos, e réguas de tomadas (PDU) em circuito elétrico dedicado, conforme 5.5 da NBR 16415:2021 e a ABNT NBR 5410 \cite{abnt5410}.
 \end{itemize}
 
-\section{Entrada de Facilidades (EF -- \textit{Entrance Facilities})}
-A Entrada de Facilidades constitui a interface de demarcação entre as redes das operadoras externas de telecomunicações (concessionárias de fibra óptica e telefonia) e a rede interna da clínica médica.
+A sala de telecomunicações do 1º andar tem a mesma projeção em planta (3,50~m $\times$ 4,50~m), o que mantém as duas salas alinhadas verticalmente sobre os shafts, e conta com nobreak de 1,5~kVA.
+
+\section{Entrada de Facilidades (EF)}
+A entrada de facilidades é a interface entre as redes das operadoras e a rede interna. Em uma edificação deste porte, ela é combinada à sala de equipamentos, que pode exercer as funções de qualquer espaço de telecomunicações \cite[5.4]{abnt16415}.
 \begin{itemize}
-    \item A entrada física dos cabos de fibra óptica dos provedores de internet (link primário dedicado e link redundante contratados junto a operadoras distintas) se dá por meio de envelope de dois eletrodutos subterrâneos de PEAD de 4 polegadas com declividade mínima de 1\% para escoamento de umidade;
-    \item No ponto de entrada da ER, o sistema dispõe de Dispositivos de Proteção contra Surtos (DPS classe II e III) e barra de equalização de potencial (TMGB -- \textit{Telecommunications Main Grounding Busbar}) interligada à malha de aterramento da edificação com resistência ôhmica inferior a 5~$\Omega$.
+    \item Os cabos das duas operadoras (link principal e link redundante, de fornecedores distintos) chegam por dois eletrodutos subterrâneos de 100~mm, com declividade para drenagem, até a parede da ER;
+    \item Na ER são instalados os dispositivos de proteção contra surtos (DPS) dos circuitos externos e o barramento principal de equipotencialização de telecomunicações (TMGB), interligado ao barramento de equipotencialização principal da edificação, conforme a ABNT NBR 17040 \cite{abnt17040}, à qual a NBR 14565:2025 remete em 5.6.8.
 \end{itemize}

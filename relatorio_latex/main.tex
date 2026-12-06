@@ -22,10 +22,20 @@
 \usepackage{xcolor}
 \usepackage[protrusion=true,expansion=false]{microtype}
 \usepackage{url}
-\usepackage{cite}
+\usepackage{xurl}
+\usepackage{longtable}
+\usepackage{pdflscape}
 
 % Configuração de links e metadados PDF
 \usepackage[colorlinks=true, linkcolor=blue!80!black, citecolor=blue!80!black, urlcolor=blue!80!black]{hyperref}
+
+% Citações e referências no padrão ABNT (NBR 10520 e NBR 6023) - pacote abnTeX2
+\usepackage[alf,abnt-emphasize=bf]{abntex2cite}
+
+% Fonte de figuras e tabelas (NBR 14724)
+\newcommand{\fonte}[1]{\par\vspace{2pt}{\footnotesize Fonte: #1}\par}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\emergencystretch}{2em}
 
 % Configurações de Parágrafo e Espaçamento
 \onehalfspacing
@@ -127,11 +137,17 @@
 \input{capitulos/07_consideracoes_finais}
 
 % =========================================================================
-% REFERÊNCIAS BIBLIOGRÁFICAS (ABNT)
+% REFERÊNCIAS (ABNT NBR 6023)
 % =========================================================================
-\newpage
-\nocite{*}
-\bibliographystyle{plain}
+\renewcommand{\bibname}{Referências}
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Referências}
 \bibliography{referencias}
+
+% =========================================================================
+% APÊNDICE
+% =========================================================================
+\input{capitulos/apendice_a_enlaces}
 
 \end{document}
