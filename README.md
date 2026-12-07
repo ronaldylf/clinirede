@@ -29,44 +29,44 @@ Projeto executivo de engenharia de telecomunicações e cabeamento estruturado p
 
 ## 🏢 Características do Estudo de Caso
 
-A **Clínica Médica CliniRede** possui uma área construída total de **480 m²** dividida em dois pavimentos simétricos (20,0 m de comprimento por 12,0 m de largura):
+A **Clínica Médica CliniRede** (estudo de caso hipotético) tem **480 m²** em dois pavimentos de 20,0 m × 12,0 m, com pé-direito de 3,50 m e corredor central:
 
-- **Pavimento Térreo (240 m²):** Recepção principal e triagem (11 pontos), Consultórios 1 a 4 (8 pontos), Salas de Exames USG, ECG e Coleta rápida (6 pontos), Câmeras CFTV IP e Wi-Fi (6 pontos), e a **Sala de Equipamentos Principal (ER / MDF)** com Rack 42U, servidores locais de prontuário eletrônico (PEP/DICOM), switch core e Entrada de Facilidades (EF). Total: **33 pontos**.
-- **1º Pavimento (240 m²):** Consultórios 5 a 8 (8 pontos), Faturamento e Financeiro (8 pontos), TI, Diretoria e Sala de Reuniões/Telemedicina (12 pontos), Câmeras CFTV IP e Wi-Fi (6 pontos), e a **Sala de Telecomunicações de Andar (TR / IDF)** com Rack 24U. Total: **36 pontos**.
-- **Total Geral da Edificação:** **69 Tomadas de Telecomunicações (TOs)** Cat6 conectorizadas em padrão T568A.
-
----
-
-## 📐 Conformidade Estrita com as Normas ABNT
-
-1. **ABNT NBR 14565:2025 (*Cabeamento estruturado para edifícios comerciais*):**
-   - Topologia estrela hierárquica (Distribuidor BD/MC na ER $\leftrightarrow$ Distribuidor FD no TR $\leftrightarrow$ Tomadas TO nas Áreas de Trabalho);
-   - Cabeamento horizontal em par trançado balanceado Categoria 6 U/UTP (100% cobre com capa retardante a chamas e livre de halogênios **LSZH**);
-   - Limite físico de 90 m de enlace permanente respeitado com ampla margem (maior lance na clínica: 38,5 m);
-   - Backbone vertical redundante: enlace primário óptico multimodo **OM3 com 6 fibras (10G)** + contingência em cobre **Cat6A F/UTP**;
-   - Método de conexão cruzada (*cross-connect*) com patch panels para proteção dos switches.
-2. **ABNT NBR 16415:2021 (*Caminhos e espaços para cabeamento estruturado*):**
-   - Salas técnicas com controle ambiental 24/7 (18 °C a 24 °C), portas corta-fogo abrindo para fora e iluminação mínima de 500 lux;
-   - Eletrocalhas perfuradas galvanizadas ($100 \times 50\text{ mm}$) suspensas no entreforro com **taxa de ocupação inicial de 20,35%**, inferior ao limite máximo normativo de 40% (Anexo B), garantindo quase 80% de capacidade livre para expansão;
-   - Prumada vertical em shaft exclusivo de $400 \times 200\text{ mm}$ com sistema passivo de selagem corta-fogo (*firestopping* TRRF 120 min conforme Anexos C e D);
-   - Separação mínima de 20 cm em relação à fiação elétrica de potência não blindada para mitigação de interferência eletromagnética (EMI).
+- **Térreo (33 pontos):** recepção e triagem (11), consultórios 01 a 04 (8), USG, ECG e coleta (6), Sala de Equipamentos (2), 4 câmeras CFTV e 2 APs Wi-Fi. A **Sala de Equipamentos (ER)** abriga o rack 42U com o **BD + FD do térreo**, servidores PEP/PACS e a entrada de facilidades.
+- **1º andar (36 pontos):** espera (2), consultórios 05 a 08 (8), faturamento (8), TI (4), diretoria (4), reuniões/telemedicina (4), 4 câmeras e 2 APs. A **Sala de Telecomunicações (TR)** abriga o rack 24U com o **FD**.
+- **Total:** **69 pontos** Cat6, terminação T568A, identificação `Pavimento-Painel-Porta` (ex.: `T-PP1-05`).
 
 ---
 
-## 💰 Resumo do Orçamento (BOM)
+## 📐 Conformidade com as Normas ABNT
 
-O orçamento contempla rigorosamente **materiais de primeira linha** (Furukawa, Legrand, APC/Schneider) e a **mão de obra especializada**, incluindo testes de certificação de rede com scanner de precisão (Fluke DSX) conforme exigido pela NBR 14565 Seção 7:
+1. **ABNT NBR 14565:2025**
+   - Hierarquia BD → FD → TO (5.4), com FD do térreo combinado ao BD na ER (5.6.7);
+   - Mínimo de 2 TOs por área de trabalho (5.6.5.1) e identificação permanente;
+   - Cat6 U/UTP (Classe E) com capa LSZH (decisão de projeto; classificação de chama conforme NBR 14705);
+   - Maior enlace permanente: **26,2 m** (limite de 90 m, 8.2.2.3); todos os 69 enlaces calculados no Apêndice A;
+   - Backbone: 6 fibras OM3 (10GBASE-SR) + 4 cabos Cat6A de contingência;
+   - **Interconexão** nos distribuidores (5.4.3); T568A uniforme (10.7.1).
+2. **ABNT NBR 16415:2021**
+   - ER e TR com 3,50 × 4,50 m, **porta de 1,00 × 2,10 m** (5.1.3), 3,35 m livres, 500/200 lx, piso antiestático, climatização dedicada, áreas livres ≥ 0,90 m ao redor dos racks (5.11.4.2);
+   - Eletrocalha 100 × 50 mm com **ocupação de 20,35%** no trecho mais carregado (limite de 40%, Anexo B); eletrodutos de 25 mm com até 4 cabos (limite de 6);
+   - **Dois shafts de 200 × 600 mm** (Tabela C.1) dentro das salas técnicas, com selagem corta-fogo (Anexo D);
+   - Separação de 200 mm da energia e equipotencialização conforme NBR 17040.
 
-| Grupo de Custo | Valor (R$) | Participação (%) |
-| :--- | :---: | :---: |
-| 1. Cabos UTP Cat6 LSZH, Fibra OM3 e Cat6A | R$ 10.810,00 | 20,7% |
-| 2. Conectividade Passiva (Keystones, Patch Panels, DIOs, Cordões) | R$ 7.886,00 | 15,1% |
-| 3. Infraestrutura Metálica (Eletrocalhas, Suportes, Racks 42U/24U, Firestop) | R$ 12.175,00 | 23,3% |
-| 4. Proteção Elétrica e Nobreaks Senoidais (3,0 kVA e 1,5 kVA) | R$ 6.900,00 | 13,2% |
-| 5. Mão de Obra Especializada e **Certificação Fluke Networks ponto a ponto** | R$ 14.685,00 | 28,1% |
-| **TOTAL GERAL DO INVESTIMENTO** | **R$ 52.266,00** | **100,0%** |
+---
 
-*Custo médio de investimento: **R$ 757,48 por ponto de rede 100% instalado, identificado e certificado com laudo técnico**.*
+## 💰 Resumo do Orçamento
+
+| Grupo de custo | Valor (R$) | Participação |
+| :--- | ---: | ---: |
+| 1. Cabos | 13.446,83 | 14,2% |
+| 2. Conectividade passiva e cordões | 12.815,90 | 13,5% |
+| 3. Caminhos, racks e selagem | 12.924,84 | 13,6% |
+| 4. Energia ininterrupta | 8.387,63 | 8,8% |
+| 5. Equipamentos ativos | 31.055,62 | 32,7% |
+| 6. Mão de obra, configuração, certificação e documentação | 16.340,00 | 17,2% |
+| **TOTAL** | **94.970,82** | **100,0%** |
+
+*Cerca de **R$ 1.376,39 por ponto** com a rede funcionando (switches PoE+ 10G, firewall, APs Wi-Fi 6, câmeras e NVR incluídos). Só a infraestrutura passiva com os serviços de cabeamento: R$ 890,08 por ponto. 71,3% do valor tem fonte identificada (lojas nacionais e SINAPI 97238, consultados entre 03 e 06/12/2026); o restante é estimativa. Equipamentos terminais, servidores, licenças e obras civis estão fora do escopo.*
 
 ---
 
@@ -77,7 +77,7 @@ projeto_redes/
 ├── relatorio_latex/           # Projeto completo do relatório acadêmico em LaTeX
 │   ├── main.tex               # Arquivo principal (capa UFMA, sumário, listas)
 │   ├── referencias.bib        # Base de dados bibliográfica no formato ABNT
-│   ├── capitulos/             # Os 7 capítulos obrigatórios da ementa
+│   ├── capitulos/             # Os 7 capítulos obrigatórios + apêndice de enlaces (gerado)
 │   │   ├── 01_contextualizacao.tex
 │   │   ├── 02_elementos_funcionais.tex
 │   │   ├── 03_interconexao_hierarquia.tex
@@ -85,7 +85,7 @@ projeto_redes/
 │   │   ├── 05_projeto_bim.tex
 │   │   ├── 06_calculo_monetario.tex
 │   │   └── 07_consideracoes_finais.tex
-│   └── figuras/               # Plantas baixas 2D e diagramas de hierarquia em alta resolução
+│   └── figuras/               # Plantas, diagrama, corte da prumada e vista 3D (geradas pelo script)
 ├── bim/                       # Modelagem paramétrica BIM aberta
 │   ├── clinica_cabeamento.ifc # Arquivo IFC4 padrão internacional (ISO 16739)
 │   └── README_VISUALIZACAO_BIM.md # Guia de visualização 3D no Autodesk Viewer
@@ -97,8 +97,9 @@ projeto_redes/
 ├── documentos/                # Documentação normativa e guias de suporte
 │   ├── pdfs/                  # Normas ABNT NBR 14565, 16415 e edital da UFMA
 │   └── markdowns/             # Transcrições das NBRs e guia do VS Code
-├── scripts/                   # Scripts de geração de plantas e modelo BIM
-│   └── gerar_plantas_e_bim.py
+├── scripts/                   # Geração do modelo BIM, figuras e tabela de enlaces
+│   ├── gerar_plantas_e_bim.py
+│   └── metricas_projeto.json  # Métricas usadas no relatório (gerado)
 ├── AGENTS.md                  # Diretrizes e contexto para agentes e desenvolvedores
 └── README.md                  # Este documento
 ```
@@ -109,7 +110,7 @@ projeto_redes/
 
 - **No VS Code com Live Reload:**
   1. Instale a extensão **LaTeX Workshop** no VS Code.
-  2. Certifique-se de que o MiKTeX está instalado (`winget install MiKTeX.MiKTeX`).
+  2. Certifique-se de que o MiKTeX está instalado (`winget install MiKTeX.MiKTeX`). O relatório usa o pacote **abnTeX2** (citações ABNT) e compila com `latexmk -pdf main.tex` (pdflatex + bibtex).
   3. Abra `relatorio_latex/main.tex` e pressione `Ctrl + Alt + V` para visualizar o PDF interativo ao lado.
 - **No Overleaf (Nuvem):**
   Basta compactar a pasta `relatorio_latex` em `.zip` e fazer o upload no [Overleaf](https://www.overleaf.com/).
@@ -121,3 +122,10 @@ projeto_redes/
 1. Acesse o [Autodesk Viewer](https://viewer.autodesk.com/) (gratuito no navegador).
 2. Faça o upload do arquivo `bim/clinica_cabeamento.ifc`.
 3. Navegue pela edificação em 3D, aplique cortes e inspecione as eletrocalhas suspensas e os racks.
+
+Para regenerar o modelo IFC, as figuras e o Apêndice A após qualquer alteração de leiaute:
+
+```bash
+pip install ifcopenshell matplotlib numpy
+python3 scripts/gerar_plantas_e_bim.py
+```

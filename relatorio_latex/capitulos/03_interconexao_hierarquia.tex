@@ -1,50 +1,58 @@
 \chapter{Interconexão e Hierarquia dos Subsistemas}
 \label{cap:interconexao_hierarquia}
 
-\section{Topologia Estrela Hierárquica}
-A arquitetura estrutural da rede de telecomunicações da Clínica Médica CliniRede foi projetada rigorosamente com base na \textbf{Topologia Estrela Hierárquica} (\textit{Hierarchical Star Topology}), padrão mandatório estipulado pela norma \textbf{ABNT NBR 14565:2025} (Seção 5.2). 
+\section{Estrutura Hierárquica em Estrela}
+Segundo a ABNT NBR 14565:2025, em 5.4.1, os elementos funcionais dos subsistemas são interconectados para formar uma estrutura hierárquica, e o hardware de conexão termina cada segmento de cabo em topologia estrela de distribuição (5.6.2) \cite{abnt14565}. Na CliniRede essa estrutura tem dois níveis abaixo da entrada de facilidades:
 
-A topologia estrela hierárquica estabelece que todos os canais de cabeamento partem de nós centrais distribuidores de maneira radial, eliminando laços em anel passivos e garantindo que eventuais rompimentos em cabos individuais afetem exclusivamente uma única tomada de usuário, sem comprometer a integridade dos demais setores operacionais da clínica médica.
-
-\section{Distribuidores e Níveis Hierárquicos}
-A hierarquia dos subsistemas da CliniRede é constituída por dois níveis distribuidores fundamentais:
 \begin{enumerate}
-    \item \textbf{Distribuidor de Edifício (BD -- \textit{Building Distributor}):} Localizado na Sala de Equipamentos (ER) no Térreo, o BD atua como o nó raiz da rede local. Nele concentram-se o tráfego de saída para as operadoras de telecomunicações (WAN/Internet), os servidores locais de prontuário eletrônico e a matriz central de comutação (\textit{Core Switch}). O BD também atende diretamente como distribuidor horizontal para os 33 pontos de telecomunicações do piso térreo;
-    \item \textbf{Distribuidor de Piso (FD -- \textit{Floor Distributor}):} Localizado na Sala de Telecomunicações (TR) do 1º Andar, o FD atua como nó intermediário subordinado hierarquicamente ao BD. O FD recebe o cabeamento de backbone (enlace óptico e metálico) e redistribui a conectividade horizontal para as 36 tomadas de telecomunicações do primeiro pavimento.
+    \item \textbf{Distribuidor de edifício (BD):} na sala de equipamentos (térreo), é a raiz da hierarquia. Nele chegam os circuitos das operadoras e ficam o switch principal com portas 10G, o firewall, o gravador do CFTV e os servidores. O FD do térreo está combinado com o BD no mesmo rack e atende diretamente aos 33 pontos do pavimento;
+    \item \textbf{Distribuidor de piso (FD) do 1º andar:} na sala de telecomunicações, é ligado ao BD pelo backbone de edifício (óptico e Cat6A) e distribui o cabeamento horizontal para os 36 pontos do pavimento.
 \end{enumerate}
 
-A Figura~\ref{fig:diagrama_hierarquia} ilustra o diagrama unifilar de blocos representando a hierarquia física e lógica dos subsistemas da edificação.
+Como cada TO tem seu próprio cabo até o distribuidor, o rompimento de um cabo afeta apenas o ponto correspondente, e qualquer alteração de serviço é feita no distribuidor, sem obra nas áreas de trabalho. A Figura~\ref{fig:diagrama_hierarquia} resume a hierarquia.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.92\textwidth]{figuras/diagrama_hierarquia.png}
-    \caption{Diagrama de Interconexão e Hierarquia dos Subsistemas (NBR 14565:2025)}
+    \includegraphics[width=\textwidth]{figuras/diagrama_hierarquia.png}
+    \caption{Hierarquia dos subsistemas de cabeamento da CliniRede}
     \label{fig:diagrama_hierarquia}
+    \fonte{Elaborado pelos autores com base em \citeonline[5.4]{abnt14565}.}
 \end{figure}
 
-\section{Métodos de Conexão: Conexão Cruzada (\textit{Cross-Connect})}
-Para a interconexão entre os equipamentos ativos (switches de rede de distribuição e acesso) e os cabos fixos de cabeamento horizontal e de backbone, adota-se formalmente a arquitetura de \textbf{Conexão Cruzada} (\textit{Cross-Connect}), em oposição ao método de interconexão direta (\textit{Interconnect}).
+\section{Modelo de Conexão: Interconexão}
+A NBR 14565:2025, em 5.4.3, admite dois modelos de ligação entre equipamentos e subsistemas de cabeamento nos distribuidores: a \textbf{interconexão}, em que o \textit{patch cord} de equipamento liga a porta do switch diretamente à porta do patch panel onde o cabo permanente está terminado; e a \textbf{conexão cruzada}, em que as portas dos equipamentos são espelhadas em um segundo conjunto de patch panels e a manobra é feita entre os dois painéis \cite{abnt14565}.
 
-Na conexão cruzada, os cabos permanentes vindos das áreas de trabalho terminam na parte traseira de blocos de Patch Panels de 24 portas RJ-45 Categoria 6. Um segundo bloco de Patch Panel ou as portas dos switches de rede são então interligadas exclusivamente através de cordões de manobra frontais (\textit{patch cords} flexíveis de 1,5~m). Essa estratégia técnica traz vantagens cruciais para um ambiente de saúde:
+Para a CliniRede adotou-se a \textbf{interconexão}, pelos seguintes motivos:
 \begin{itemize}
-    \item \textbf{Preservação dos Equipamentos Ativos:} As conexões e desconexões decorrentes de reconfigurações lógicas, mudança de salas ou manutenções periódicas ocorrem exclusivamente nos patch panels e patch cords, preservando os conectores RJ-45 internos das placas dos switches corporativos contra desgastes por atrito mecânico;
-    \item \textbf{Flexibilidade de Roteamento:} Qualquer ponto de rede da clínica pode ser rapidamente remanejado entre diferentes segmentos de VLAN (dados administrativos, VLAN médica de exames, VLAN de voz VoIP ou rede Wi-Fi de visitantes) mediante a simples alteração de um cordão frontal de manobra no rack;
-    \item \textbf{Facilidade de Teste e Isolamento de Falhas:} Permite a desconexão imediata de um enlace permanente para acoplamento de instrumentos de teste e certificação de cabos (como o scanner Fluke DSX) sem desativar a porta do switch.
+    \item com 33 e 36 pontos por distribuidor, cada rack recebe apenas dois patch panels e um ou dois switches, e as manobras são poucas e simples;
+    \item a conexão cruzada exigiria mais quatro patch panels, mais terminações e mais espaço em rack, sem ganho funcional relevante nesse porte;
+    \item as manobras continuam sendo feitas nos \textit{patch cords} frontais, sem mexer no cabeamento permanente. A troca de VLAN de um ponto é feita por configuração no switch, e a certificação usa o enlace permanente, medido entre a porta do patch panel e a TO.
 \end{itemize}
 
-\section{Padrão de Pinagem: ABNT T568A}
-A terminação dos condutores de cobre nos conectores modulares fêmea Keystone Jack das tomadas de parede (TO) e nos conectores traseiros tipo IDC 110 dos patch panels segue estritamente o \textbf{Padrão de Pinagem T568A}, de acordo com a recomendação formal da ABNT NBR 14565:2025.
+O arranjo de interconexão em cada rack é: cabo horizontal terminado na parte traseira do patch panel, \textit{patch cord} de equipamento Cat6 de 1,5~m da frente do patch panel até a porta do switch, e \textit{patch cord} de área de trabalho de 2,5~m da TO até o equipamento terminal. Os 4~m de cordões ficam abaixo dos 10~m admitidos sem redução do comprimento horizontal \cite[8.2.2.3]{abnt14565}. No backbone, as fibras são terminadas nos DIOs e os cabos Cat6A em patch panels modulares, ligados aos switches da mesma forma.
 
-A pinagem T568A estabelece a seguinte disposição física das vias por par trançado balanceado:
-\begin{itemize}
-    \item \textbf{Pino 1:} Branco do Verde (Par 3 -- Transmissão TX+);
-    \item \textbf{Pino 2:} Verde (Par 3 -- Transmissão TX-);
-    \item \textbf{Pino 3:} Branco do Laranja (Par 2 -- Recepção RX+);
-    \item \textbf{Pino 4:} Azul (Par 1 -- Dados / Voz);
-    \item \textbf{Pino 5:} Branco do Azul (Par 1 -- Dados / Voz);
-    \item \textbf{Pino 6:} Laranja (Par 2 -- Recepção RX-);
-    \item \textbf{Pino 7:} Branco do Marrom (Par 4 -- Alimentação PoE / Uso futuro);
-    \item \textbf{Pino 8:} Marrom (Par 4 -- Alimentação PoE / Uso futuro).
-\end{itemize}
+\section{Configuração de Terminação: T568A}
+A NBR 14565:2025, em 10.7.1, reconhece as configurações T568A e T568B para tomadas de oito posições; o requisito é que o mesmo enlace use configurações compatíveis nas duas extremidades \cite{abnt14565}. Por padronização, \textbf{todas as TOs e todos os patch panels deste projeto são terminados em T568A}, o que elimina o risco de enlaces cruzados por mistura de padrões. As origens dessas configurações estão na série ANSI/TIA-568 \cite{tia568}.
 
-A adoção unificada do padrão T568A em 100\% dos pontos do edifício assegura o correto balanceamento elétrico dos pares trançados, minimiza o descasamento de impedância na conectorização e garante total compatibilidade com sistemas legados de telecomunicações e normas governamentais brasileiras.
+\begin{table}[H]
+\centering
+\caption{Configuração de terminação T568A}
+\label{tab:t568a}
+\begin{tabular}{@{}clc@{}}
+\toprule
+\textbf{Pino} & \textbf{Cor do condutor} & \textbf{Par} \\
+\midrule
+1 & Branco/verde & 3 \\
+2 & Verde & 3 \\
+3 & Branco/laranja & 2 \\
+4 & Azul & 1 \\
+5 & Branco/azul & 1 \\
+6 & Laranja & 2 \\
+7 & Branco/marrom & 4 \\
+8 & Marrom & 4 \\
+\bottomrule
+\end{tabular}
+\fonte{\citeonline[10.7.1]{abnt14565}.}
+\end{table}
+
+Em 1000BASE-T e 10GBASE-T, os quatro pares transmitem e recebem simultaneamente, e o PoE+ (IEEE 802.3at) usado por câmeras e pontos de acesso também se vale desses pares. Por isso os quatro pares são sempre terminados, independentemente do serviço previsto para o ponto.

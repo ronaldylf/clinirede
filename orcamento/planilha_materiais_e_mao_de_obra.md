@@ -4,77 +4,109 @@
 **Professor:** Msc. Cláudio Aroucha  
 **Equipe 10:** Ronaldy Lima França, Luã Coimbra Santiago Saunders, Felipe Augusto Sousa de Almada  
 
----
-
-## 1. Resumo Executivo de Investimento
-
-| Macro-Categoria | Valor Total (R$) | Participação (%) |
-| :--- | :--- | :--- |
-| **1. Cabos e Fibras Ópticas** | R$ 10.810,00 | 20,7% |
-| **2. Conectividade Passiva e Acessórios** | R$ 7.270,00 | 13,9% |
-| **3. Infraestrutura Metálica, Caminhos e Racks** | R$ 12.605,00 | 24,1% |
-| **4. Proteção Elétrica e Nobreaks (UPS)** | R$ 6.900,00 | 13,2% |
-| **5. Mão de Obra Especializada e Certificação (Fluke)** | R$ 14.685,00 | 28,1% |
-| **VALOR TOTAL DO PROJETO** | **R$ 52.270,00** | **100,0%** |
+Valores idênticos ao Capítulo 6 do relatório. Quantidades extraídas do modelo BIM (`scripts/metricas_projeto.json`). Itens com letra entre colchetes têm preço de fonte identificada (lojas nacionais ou SINAPI 97238), listada na Tabela 6.4 do relatório e consultada entre 03 e 06/12/2026 — 71,3% do total. Itens com `*` são estimativas a confirmar por cotação.
 
 ---
 
-## 2. Detalhamento de Materiais e Equipamentos
+## 1. Resumo do Investimento
 
-### 2.1 Cabos e Fibras Ópticas
-| Item | Descrição do Insumo | Marca Ref. | Qtd | Unid | Preço Unit. (R$) | Total (R$) |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| 1.1 | Cabo U/UTP Cat6 4P 23AWG LSZH (Caixa 305m) | Furukawa GigaLan | 8 | Cx | 1.150,00 | 9.200,00 |
-| 1.2 | Cabo Óptico Tight Buffer Multimodo OM3 6F (50/125) | Furukawa TeraLan | 50 | Metro | 22,00 | 1.100,00 |
-| 1.3 | Cabo F/UTP Cat6A 4P 23AWG LSZH (Contingência) | Furukawa GigaLan Augmented | 60 | Metro | 8,50 | 510,00 |
-| **Subtotal** | | | | | | **10.810,00** |
+| Grupo | Valor (R$) | Participação |
+| :--- | ---: | ---: |
+| 1. Cabos | 13.446,83 | 14,2% |
+| 2. Conectividade passiva e cordões | 12.815,90 | 13,5% |
+| 3. Caminhos, racks e selagem | 12.924,84 | 13,6% |
+| 4. Energia ininterrupta | 8.387,63 | 8,8% |
+| 5. Equipamentos ativos | 31.055,62 | 32,7% |
+| **Subtotal de materiais e equipamentos** | **78.630,82** | **82,8%** |
+| 6. Mão de obra e serviços | 16.340,00 | 17,2% |
+| **TOTAL DO PROJETO** | **94.970,82** | **100,0%** |
 
-### 2.2 Conectividade Passiva
-| Item | Descrição do Insumo | Marca Ref. | Qtd | Unid | Preço Unit. (R$) | Total (R$) |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| 2.1 | Keystone Jack RJ-45 Cat6 T568A/B 90/180° | Furukawa Sohoplus/GigaLan | 80 | Peça | 16,50 | 1.320,00 |
-| 2.2 | Espelho frontal modular 4x2 / 4x4 com identificação | Legrand / Furukawa | 38 | Peça | 12,00 | 456,00 |
-| 2.3 | Patch Panel 24 portas Cat6 1U 19" descarregado/carregado | Furukawa GigaLan | 4 | Peça | 420,00 | 1.680,00 |
-| 2.4 | Patch Cord Cat6 U/UTP LSZH 1,5m (Racks) | Furukawa | 75 | Peça | 18,00 | 1.350,00 |
-| 2.5 | Patch Cord Cat6 U/UTP LSZH 2,5m (Áreas de Trabalho) | Furukawa | 75 | Peça | 22,00 | 1.650,00 |
-| 2.6 | Distribuidor Interno Óptico (DIO) 19" 1U 24 Fibras | Furukawa | 2 | Peça | 380,00 | 760,00 |
-| 2.7 | Acoplador Óptico LC-Duplex OM3 + Pigtail 1,5m | Furukawa | 12 | Conj. | 35,00 | 420,00 |
-| 2.8 | Cordão Óptico Duplex LC-LC OM3 2,0m | Furukawa | 4 | Peça | 65,00 | 260,00 |
-| 2.9 | Organizador de cabos horizontal 19" 1U com tampa | Legrand / Bargoa | 6 | Peça | 65,00 | 390,00 |
-| **Subtotal** | | | | | | **7.886,00** |
-
-### 2.3 Infraestrutura de Caminhos e Gabinetes
-| Item | Descrição do Insumo | Marca Ref. | Qtd | Unid | Preço Unit. (R$) | Total (R$) |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| 3.1 | Eletrocalha perfurada galvanizada 100x50mm (Barra 3m) | Mopa / Realperfil | 15 | Barra | 85,00 | 1.275,00 |
-| 3.2 | Kit acessórios (emendas, curvas 90°, tês, tampas de pressão) | Mopa | 1 | Lote | 1.450,00 | 1.450,00 |
-| 3.3 | Kit suspensão roscada 3/8", suportes balanço e chumbadores | Âncora / Walsywa | 1 | Lote | 880,00 | 880,00 |
-| 3.4 | Eletroduto corrugado PEAD 1" e caixas de derivação | Tigre | 1 | Lote | 750,00 | 750,00 |
-| 3.5 | Selagem corta-fogo (*firestop* intumescente NBR 16415) | Hilti / 3M | 1 | Lote | 1.200,00 | 1.200,00 |
-| 3.6 | Rack Fechado 19" 42U x 800mm ventilado (ER Térreo) | Max Eletron / D-Link | 1 | Peça | 3.800,00 | 3.800,00 |
-| 3.7 | Rack Fechado 19" 24U x 600mm ventilado (TR 1º Andar) | Max Eletron | 1 | Peça | 2.100,00 | 2.100,00 |
-| 3.8 | PDU Régua de tomadas 19" 8 tomadas 20A com disjuntor | APC / Schneider | 4 | Peça | 180,00 | 720,00 |
-| **Subtotal** | | | | | | **12.175,00** |
-
-### 2.4 Proteção Elétrica e Condicionamento
-| Item | Descrição do Insumo | Marca Ref. | Qtd | Unid | Preço Unit. (R$) | Total (R$) |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| 4.1 | Nobreak Senoidal Online Dupla Conversão 3,0 kVA (ER) | APC Smart-UPS / NHS | 1 | Peça | 4.500,00 | 4.500,00 |
-| 4.2 | Nobreak Senoidal 1,5 kVA (TR Andar) | APC Smart-UPS | 1 | Peça | 2.400,00 | 2.400,00 |
-| **Subtotal** | | | | | | **6.900,00** |
+Custo médio: **R$ 1.376,39 por ponto** com a rede funcionando. Só infraestrutura passiva + serviços de cabeamento: R$ 61.415,20 (R$ 890,08 por ponto).
 
 ---
 
-## 3. Mão de Obra Especializada e Serviços de Engenharia
+## 2. Materiais e Equipamentos
 
-| Item | Descrição do Serviço Técnico | Qtd | Unid | Preço Unit. (R$) | Total (R$) |
-| :---: | :--- | :---: | :---: | :---: | :---: |
-| 5.1 | Instalação e fixação de infraestrutura seca (eletrocalhas e shaft) | 45 | Metro | 45,00 | 2.025,00 |
-| 5.2 | Lançamento de cabos UTP Cat6 e cabos de backbone | 69 | Ponto | 35,00 | 2.415,00 |
-| 5.3 | Conectorização e teste de tomadas fêmea (keystones) e espelhos | 69 | Ponto | 20,00 | 1.380,00 |
-| 5.4 | Conectorização traseira 110 IDC e manobra em Patch Panels | 69 | Porta | 15,00 | 1.035,00 |
-| 5.5 | Fusão óptica por arco voltaico e acomodação em DIOs | 12 | Fusão | 80,00 | 960,00 |
-| 5.6 | Montagem física, alinhamento, aterramento e gestão de racks | 2 | Rack | 650,00 | 1.300,00 |
-| 5.7 | **Certificação de Rede Fluke DSX (NBR 14565 Seção 7)** com laudo | 69 | Ponto | 30,00 | 2.070,00 |
-| 5.8 | Coordenação de engenharia, testes e emissão de ART/CREA-MA | 1 | Global | 3.500,00 | 3.500,00 |
-| **Subtotal** | | | | | **14.685,00** |
+### 1. Cabos
+
+| Item | Descrição | Qtd. | Un. | Unit. (R$) | Total (R$) |
+| :---: | :--- | ---: | :---: | ---: | ---: |
+| 1.1 | Cabo Cat6 U/UTP LSZH 23 AWG Furukawa GigaLan Green (cx 305 m) [A] | 5 | cx | 2.277,57 | 11.387,85 |
+| 1.2 | Cabo óptico interno tight buffer OM3 6F* | 30 | m | 22,00 | 660,00 |
+| 1.3 | Cabo Cat6A F/UTP LSZH Furukawa (rolo 100 m) [B] | 1 | rolo | 1.398,98 | 1.398,98 |
+| | **Subtotal** | | | | **13.446,83** |
+
+### 2. Conectividade passiva e cordões
+
+| Item | Descrição | Qtd. | Un. | Unit. (R$) | Total (R$) |
+| :---: | :--- | ---: | :---: | ---: | ---: |
+| 2.1 | Conector keystone RJ-45 Cat6 Furukawa SohoPlus T568A/B [C] | 80 | pç | 34,50 | 2.760,00 |
+| 2.2 | Espelho 4x2 de 2 posições com porta-etiqueta* | 41 | pç | 12,00 | 492,00 |
+| 2.3 | Patch panel Cat6 24 portas Furukawa SohoPlus 35050439 [D] | 4 | pç | 487,23 | 1.948,92 |
+| 2.4 | Patch panel descarregado 24 posições 1U [N] | 2 | pç | 101,30 | 202,60 |
+| 2.5 | Conector keystone RJ-45 Cat6A blindado* | 8 | pç | 45,00 | 360,00 |
+| 2.6 | Patch cord Cat6 Furukawa SohoPlus 1,5 m [E] | 75 | pç | 28,99 | 2.174,25 |
+| 2.7 | Patch cord Cat6 Furukawa GigaLan 2,5 m 35123244 [E] | 75 | pç | 38,69 | 2.901,75 |
+| 2.8 | Distribuidor interno óptico (DIO) 19" 24F Seccon WT-3030C [O] | 2 | pç | 349,27 | 698,54 |
+| 2.9 | Adaptador LC duplex OM3 + pigtail 1,5 m* | 12 | cj | 35,00 | 420,00 |
+| 2.10 | Cordão óptico duplex LC-LC OM3 2,0 m* | 4 | pç | 65,00 | 260,00 |
+| 2.11 | Organizador de cabos 1U Intelbras OCH1U 80 [P] | 6 | pç | 99,64 | 597,84 |
+| | **Subtotal** | | | | **12.815,90** |
+
+### 3. Caminhos, racks e selagem
+
+| Item | Descrição | Qtd. | Un. | Unit. (R$) | Total (R$) |
+| :---: | :--- | ---: | :---: | ---: | ---: |
+| 3.1 | Eletrocalha perfurada 100x50 mm fornecida e instalada, com emendas e suportes (SINAPI 97238) [Q] | 40 | m | 100,91 | 4.036,40 |
+| 3.2 | Curva vertical 90° 100x50 mm perfurada [R] | 4 | pç | 49,61 | 198,44 |
+| 3.3 | Tê horizontal 100x50 mm perfurado* | 2 | pç | 60,00 | 120,00 |
+| 3.4 | Eletrodutos 25 mm, caixas 4x2 e acessórios* | 1 | lote | 750,00 | 750,00 |
+| 3.5 | Selagem corta-fogo intumescente por shaft* | 2 | cj | 600,00 | 1.200,00 |
+| 3.6 | Rack fechado 19" 42U 600x800 mm (ER)* | 1 | pç | 3.800,00 | 3.800,00 |
+| 3.7 | Rack fechado 19" 24U 600x600 mm (TR)* | 1 | pç | 2.100,00 | 2.100,00 |
+| 3.8 | Régua PDU 19" 8 tomadas com disjuntor* | 4 | pç | 180,00 | 720,00 |
+| | **Subtotal** | | | | **12.924,84** |
+
+### 4. Energia ininterrupta
+
+| Item | Descrição | Qtd. | Un. | Unit. (R$) | Total (R$) |
+| :---: | :--- | ---: | :---: | ---: | ---: |
+| 4.1 | Nobreak on-line 3,0 kVA rack/torre Intelbras DNB RT G2, SNMP (ER) [F] | 1 | pç | 6.087,64 | 6.087,64 |
+| 4.2 | Nobreak senoidal 1,5 kVA rack 2U TS Shara 6956 (TR) [S] | 1 | pç | 2.299,99 | 2.299,99 |
+| | **Subtotal** | | | | **8.387,63** |
+
+### 5. Equipamentos ativos
+
+| Item | Descrição | Qtd. | Un. | Unit. (R$) | Total (R$) |
+| :---: | :--- | ---: | :---: | ---: | ---: |
+| 5.1 | Switch TP-Link SG3452XP: 48 portas PoE+ (500 W) e 4 SFP+ 10G [G] | 2 | pç | 8.466,04 | 16.932,08 |
+| 5.2 | Transceptor SFP+ 10GBASE-SR TP-Link TL-SM5110-SR [H] | 4 | pç | 211,41 | 845,64 |
+| 5.3 | Firewall Fortinet FortiGate 40F (hardware) [I] | 1 | pç | 2.449,20 | 2.449,20 |
+| 5.4 | Access point Wi-Fi 6 TP-Link EAP670 (PoE+) [J] | 4 | pç | 1.299,99 | 5.199,96 |
+| 5.5 | Câmera IP dome Intelbras VIPC 1230 D G2 (PoE) [K] | 8 | pç | 308,61 | 2.468,88 |
+| 5.6 | Gravador NVR Intelbras NVD 1516-P 16 canais com HD 1 TB [L] | 1 | pç | 3.159,86 | 3.159,86 |
+| | **Subtotal** | | | | **31.055,62** |
+
+## 3. Mão de Obra e Serviços
+
+| Item | Descrição | Qtd. | Un. | Unit. (R$) | Total (R$) |
+| :---: | :--- | ---: | :---: | ---: | ---: |
+| 6.1 | Montagem do leito vertical do shaft SH-A (eletrocalhas já incluídas no item 3.1)* | 1 | vb | 300,00 | 300,00 |
+| 6.2 | Lançamento de cabos horizontais* | 69 | pto | 35,00 | 2.415,00 |
+| 6.3 | Lançamento do backbone (óptico + 4 Cat6A)* | 1 | vb | 400,00 | 400,00 |
+| 6.4 | Conectorização de TOs e espelhos* | 69 | pto | 20,00 | 1.380,00 |
+| 6.5 | Terminação em patch panels (69 Cat6 + 8 Cat6A)* | 77 | pta | 15,00 | 1.155,00 |
+| 6.6 | Fusão óptica e acomodação nos DIOs* | 12 | fusão | 80,00 | 960,00 |
+| 6.7 | Montagem, equipotencialização e organização dos racks* | 2 | rack | 650,00 | 1.300,00 |
+| 6.8 | Certificação de enlaces permanentes metálicos (69 + 4)* | 73 | enlace | 30,00 | 2.190,00 |
+| 6.9 | Certificação óptica nível 1 (atenuação, 6 fibras)* | 6 | fibra | 40,00 | 240,00 |
+| 6.10 | Instalação e configuração dos ativos (VLANs, PoE, Wi-Fi, CFTV, firewall)* | 1 | vb | 2.500,00 | 2.500,00 |
+| 6.11 | Identificação, documentação as-built e ART* | 1 | vb | 3.500,00 | 3.500,00 |
+| | **Subtotal** | | | | **16.340,00** |
+
+## 4. Fora do Escopo
+
+- Equipamentos terminais: computadores, telefones IP e impressoras.
+- Servidores do PEP/PACS e licenças de software (inclusive assinaturas do firewall).
+- Obras civis: alvenaria dos shafts, portas P1 de 1,00 × 2,10 m, climatização e iluminação das salas técnicas.
+- Infraestrutura de entrada das operadoras.

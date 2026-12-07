@@ -1,0 +1,17 @@
+{
+  "pontos_terreo": 33,
+  "pontos_andar": 36,
+  "pontos": 69,
+  "tos_terreo": 27,
+  "tos_andar": 30,
+  "max_terreo": 26.2,
+  "max_andar": 25.6,
+  "min": 9.9,
+  "media": 19.9,
+  "cabo_total": 1373.1,
+  "cabo_com_perdas": 1510.4,
+  "caixas_305": 5,
+  "espelhos": 41,
+  "backbone": 19.0,
+  "calha_m": 39.4
+}

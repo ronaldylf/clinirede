@@ -1,49 +1,77 @@
 \chapter{Projeto BIM do Estudo de Caso}
-\label{cap:projeto_bim}
+\label{cap:bim}
 
-\section{Metodologia BIM na Engenharia de Telecomunicações}
-A incorporação da metodologia \textbf{BIM} (\textit{Building Information Modeling} -- Modelagem da Informação da Construção) no desenvolvimento de projetos de infraestrutura de telecomunicações e cabeamento estruturado representa um salto de maturidade técnica em relação ao desenho computacional bidimensional tradicional (CAD).
+\section{Abordagem BIM Adotada}
+A modelagem da informação da construção (BIM) representa cada elemento da edificação como um objeto com geometria e propriedades, e não apenas como linhas de desenho. Para o cabeamento estruturado, isso permite extrair do modelo a posição de cada tomada, o comprimento de cada enlace e os quantitativos de caminhos, além de servir de cadastro (\textit{as-built}) para a manutenção.
 
-O modelo BIM não se restringe à mera representação geométrica tridimensional da edificação: ele constitui um banco de dados relacional e paramétrico contendo as propriedades físicas, elétricas, mecânicas e normativas de cada elemento construtivo. No contexto do cabeamento estruturado e dos caminhos físicos (disciplina MEP -- \textit{Mechanical, Electrical, and Plumbing}), o BIM propicia benefícios decisivos para a Clínica Médica CliniRede:
-\begin{enumerate}
-    \item \textbf{Compatibilização Espacial e Detecção de Conflitos (\textit{Clash Detection}):} Permite identificar antecipadamente, em ambiente virtual 3D, cruzamentos indevidos entre as eletrocalhas de telecomunicações, dutos de ar-condicionado (HVAC), canalizações de gases medicinais e eletrodutos de potência elétrica. Essa antecipação elimina o retrabalho em obra e garante o cumprimento rigoroso da distância mínima de segurança de 20~cm recomendada pela NBR 16415:2021;
-    \item \textbf{Levantamento Automatizado e Preciso de Quantitativos:} A extração direta de comprimentos de eletrocalhas, número de suportes roscados, caixas de tomada e gabinetes de rack a partir do modelo paramétrico assegura que a lista de materiais (BOM) coincida com precisão matemática com o que será instalado no canteiro de obras;
-    \item \textbf{Manutenção Operacional e Modelo \textit{As-Built}:} O arquivo digital BIM permanece como ativo de engenharia para a equipe de manutenção predial e TI da clínica durante todo o ciclo de vida do edifício, facilitando ampliações futuras de pontos de rede sem perfurações acidentais de tubulações ocultas.
-\end{enumerate}
+Neste trabalho o modelo foi produzido no formato aberto \textit{Industry Foundation Classes} (IFC4), padronizado pela ISO~16739-1 \cite{iso16739}. Assim, qualquer pessoa pode abri-lo em visualizadores gratuitos, sem depender de software proprietário. O modelo e todas as figuras deste capítulo são gerados por um único script (\texttt{scripts/gerar\_plantas\_e\_bim.py}), a partir de uma única base de coordenadas. Isso garante que plantas, tabela de pontos, comprimentos de enlace e orçamento sejam coerentes entre si: qualquer alteração de leiaute é feita uma vez e propagada para todos os produtos.
 
-\section{Representação Gráfica das Plantas Baixas e Caminhos}
-Para atender aos requisitos de apresentação visual e detalhamento executivo, foram geradas as pranchas em planta baixa de alta resolução dos dois pavimentos da clínica, demonstrando a distribuição dos setores médicos, posicionamento dos gabinetes de telecomunicações, shafts verticais, tomadas de usuários (TO), câmeras CFTV e rotas de eletrocalhas suspensas.
+\section{Conteúdo do Modelo IFC}
+O arquivo \texttt{bim/clinica\_cabeamento.ifc} contém a estrutura espacial (projeto, terreno, edifício e dois pavimentos com cotas 0,00~m e 3,50~m) e os elementos da Tabela~\ref{tab:ifc}.
 
-\subsection{Planta Baixa do Pavimento Térreo}
-A Figura~\ref{fig:planta_terreo} apresenta a planta baixa do pavimento térreo (área construída de 240~$\text{m}^2$), destacando a Sala de Equipamentos Principal (ER / MDF com Rack 42U), o Shaft vertical de telecomunicações e a malha de eletrocalhas que atende à recepção, triagem, consultórios 1 a 4 e salas de exames diagnósticos.
+\begin{table}[H]
+\centering
+\small
+\caption{Entidades do modelo IFC4}
+\label{tab:ifc}
+\begin{tabularx}{\textwidth}{@{}l X c@{}}
+\toprule
+\textbf{Classe IFC} & \textbf{Elementos representados} & \textbf{Qtd.} \\
+\midrule
+\texttt{IfcSlab}, \texttt{IfcWall}, \texttt{IfcDoor}, \texttt{IfcStair} & Lajes, fachadas, paredes de corredor, divisórias, portas P1 de 1,00~m $\times$ 2,10~m e escadas & 2 / 28 / 2 / 2 \\
+\texttt{IfcSpace} & Ambientes da Tabela~\ref{tab:distribuicao_pontos}, corredores e shafts SH-A e SH-B (200 $\times$ 600~mm) & 26 \\
+\texttt{IfcOpeningElement} & Aberturas dos shafts na laje do 1º andar & 2 \\
+\texttt{IfcOutlet} (\texttt{DATAOUTLET}) & Tomadas de telecomunicações & 57 \\
+\texttt{IfcAudioVisualAppliance} (\texttt{CAMERA}) & Câmeras CFTV IP & 8 \\
+\texttt{IfcCommunicationsAppliance} & Pontos de acesso Wi-Fi & 4 \\
+\texttt{IfcCableCarrierSegment} (\texttt{CABLETRAYSEGMENT}) & Eletrocalhas do corredor e ramais até os racks & 4 \\
+\texttt{IfcCableSegment} & Cabo óptico OM3 e feixe Cat6A do backbone no SH-A & 2 \\
+\texttt{IfcElectricFlowStorageDevice} (\texttt{UPS}) & Nobreaks de 3,0 e 1,5~kVA & 2 \\
+\texttt{IfcBuildingElementProxy} & Racks 42U e 24U e selagens corta-fogo dos shafts & 4 \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelos autores.}
+\end{table}
 
-\begin{figure}[H]
+Cada TO, câmera e ponto de acesso traz o conjunto de propriedades \linebreak\texttt{CliniRede\_Enlace}, com a identificação do ponto (\texttt{T-PP1-05}, por exemplo), o ambiente, o tipo de cabo, a configuração T568A e o comprimento calculado do enlace permanente. Os racks trazem o conjunto \texttt{CliniRede\_Distribuidor}, com a função (BD ou FD), os patch panels e o modelo de conexão. O arquivo foi verificado com o validador do IfcOpenShell, incluindo as regras EXPRESS do esquema IFC4, sem nenhum erro.
+
+\section{Plantas Baixas}
+As Figuras~\ref{fig:planta_terreo} e~\ref{fig:planta_primeiro}, em páginas no formato paisagem para facilitar a leitura, são extraídas das mesmas coordenadas do modelo. Elas mostram ambientes, salas técnicas com rack, nobreak e área livre de 0,90~m, shafts, porta P1, eletrocalha principal, derivações e a posição de cada TO, câmera e ponto de acesso.
+
+\begin{landscape}
+\begin{figure}[p]
     \centering
-    \includegraphics[width=\textwidth]{figuras/planta_baixa_terreo.png}
-    \caption{Planta Baixa de Cabeamento e Infraestrutura -- Pavimento Térreo (240~$\text{m}^2$)}
+    \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{figuras/planta_baixa_terreo.png}
+    \caption{Planta baixa de cabeamento -- pavimento térreo (33 pontos)}
     \label{fig:planta_terreo}
+    \fonte{Elaborado pelos autores.}
 \end{figure}
+\end{landscape}
 
-\subsection{Planta Baixa do 1º Pavimento}
-A Figura~\ref{fig:planta_primeiro} ilustra a planta baixa do 1º pavimento (240~$\text{m}^2$), evidenciando a Sala de Telecomunicações de Andar (TR / IDF com Rack 24U), alinhada perpendicularmente ao shaft de prumada vertical, alimentando as eletrocalhas do corredor central que distribuem o cabeamento para o setor administrativo, financeiro, salas de reunião/telemedicina e consultórios 5 a 8.
+\begin{landscape}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{figuras/planta_baixa_primeiro_andar.png}
+    \caption{Planta baixa de cabeamento -- 1º pavimento (36 pontos)}
+    \label{fig:planta_primeiro}
+    \fonte{Elaborado pelos autores.}
+\end{figure}
+\end{landscape}
+
+\section{Vista Tridimensional}
+A Figura~\ref{fig:bim3d} foi renderizada diretamente a partir da geometria do arquivo IFC, que é tesselada pelo IfcOpenShell. Isso comprova que o arquivo é lido corretamente por um interpretador independente.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figuras/planta_baixa_primeiro_andar.png}
-    \caption{Planta Baixa de Cabeamento e Infraestrutura -- 1º Pavimento (240~$\text{m}^2$)}
-    \label{fig:planta_primeiro}
+    \includegraphics[width=\textwidth]{figuras/bim_vista_3d.png}
+    \caption{Vistas isométricas do modelo IFC4 por pavimento}
+    \label{fig:bim3d}
+    \fonte{Elaborado pelos autores.}
 \end{figure}
 
-\section{Modelagem Paramétrica Aberta em Formato IFC (ISO 16739)}
-Visando garantir a máxima interoperabilidade e permitir a visualização livre e aberta do projeto por parte da banca avaliadora, do professor e de outros profissionais da engenharia sem dependência de licenças de softwares comerciais proprietários, foi gerado o modelo tridimensional no padrão internacional aberto **Industry Foundation Classes** (IFC4 -- ISO 16739:2018):
-\begin{itemize}
-    \item \textbf{Arquivo Gerado:} Localizado no repositório do projeto em \texttt{bim/clinica\_cabeamento.ifc};
-    \item \textbf{Entidades BIM Modeladas:}
-    \begin{itemize}
-        \item \texttt{IfcBuildingStorey}: Pavimento Térreo ($Z=0,0\text{ m}$) e 1º Andar ($Z=3,5\text{ m}$);
-        \item \texttt{IfcCableCarrierSegment}: Eletrocalhas perfuradas galvanizadas de perfil paramétrico $100\times 50\text{ mm}$ modeladas no entreforro ($Z=3,0\text{ m}$);
-        \item \texttt{IfcElectricDistributionBoard}: Gabinetes metálicos fechados de rack 19" (Rack 42U na ER e Rack 24U no TR);
-        \item \texttt{IfcDuctSegment}: Shaft vertical de telecomunicações de $400\times 200\text{ mm}$ interligando os pavimentos com atributos de resistência ao fogo (*firestop* TRRF 120 min conforme NBR 16415 Anexo D).
-    \end{itemize}
-    \item \textbf{Acesso e Visualização Gratuita:} O arquivo \texttt{.ifc} pode ser aberto diretamente no navegador web através do \textbf{Autodesk Viewer} (\url{https://viewer.autodesk.com/}), permitindo orbitar o edifício em 3D, realizar cortes ortogonais e transversais nas eletrocalhas e extrair vistas personalizadas para apresentações técnicas.
-\end{itemize}
+\section{Como Visualizar o Modelo}
+O arquivo \texttt{.ifc} pode ser aberto, sem custo, no Autodesk Viewer (\url{https://viewer.autodesk.com/}), que roda no navegador, ou em programas como BIMvision e Bonsai (Blender). Nesses visualizadores é possível navegar em 3D, fazer cortes, filtrar por classe (por exemplo, apenas \texttt{IfcOutlet}) e consultar as propriedades de cada ponto. Para regenerar o modelo e as figuras após alguma alteração, basta executar:
+
+\begin{center}
+\texttt{python3 scripts/gerar\_plantas\_e\_bim.py}
+\end{center}

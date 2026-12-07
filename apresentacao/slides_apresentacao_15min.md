@@ -8,165 +8,117 @@
 
 ---
 
-## SLIDE 1: Capa Institucional
-- **Título:** Projeto de Cabeamento Estruturado e Infraestrutura de Telecomunicações
-- **Estudo de Caso:** Clínica Médica CliniRede (Edificação Comercial de Médio Porte)
+## SLIDE 1: Capa
+- **Título:** Projeto de Cabeamento Estruturado — Clínica Médica CliniRede
 - **Equipe 10:** Ronaldy Lima França | Luã Coimbra Santiago Saunders | Felipe Augusto Sousa de Almada
-- **Orientador:** Prof. Msc. Cláudio Aroucha
-- **Instituição:** Universidade Federal do Maranhão -- UFMA (2026.2)
+- **Professor:** Msc. Cláudio Aroucha — UFMA, 2026.2
 
 ---
 
 ## SLIDE 2: Contextualização do Estudo de Caso
-- **A Edificação:**
-  - Prédio comercial corporativo de **2 Pavimentos** (Térreo + 1º Andar).
-  - **Área Total:** ~480 m² (240 m² por pavimento, 20m x 12m).
-- **Atividade Comercial:** Clínica médica de consultas eletivas e exames diagnósticos simples (Ultrassom, ECG e Laboratório de Coleta Rápida).
-- **Demandas Críticas de Rede:**
-  - Prontuário Eletrônico do Paciente (PEP);
-  - Tráfego de imagens médicas leves (DICOM);
-  - Telefonia digital VoIP em todos os consultórios e guichês;
-  - Câmeras de segurança CFTV IP alimentadas via PoE;
-  - Rede Wi-Fi 6 corporativa e para visitantes com segregação lógica.
+- Edificação comercial hipotética de **2 pavimentos**, 20 m × 12 m → **240 m² por pavimento, 480 m² no total**.
+- Pé-direito de 3,50 m, forro a 2,70 m, corredor central de 2,0 m com escada e eletrocalha.
+- Clínica ambulatorial: consultórios de 8 especialidades, USG, ECG e coleta.
+- Serviços: PEP e PACS/DICOM (LGPD), VoIP, CFTV IP PoE **só em áreas comuns**, Wi-Fi 6 clínico e de visitantes.
 
 ---
 
-## SLIDE 3: Normas Técnicas Mandatórias
-- **ABNT NBR 14565:2025:**
-  - *Cabeamento estruturado para edifícios comerciais*;
-  - Topologia estrela hierárquica;
-  - Limite de 90 m de enlace permanente horizontal (+ 10 m de patch cords = 100 m máx);
-  - Cabos Categoria 6 U/UTP com capa LSZH (baixa emissão de fumaça e livre de halogênios);
-  - Padrão de pinagem unificado T568A.
-- **ABNT NBR 16415:2021:**
-  - *Caminhos e espaços para cabeamento estruturado*;
-  - Salas técnicas com controle ambiental e portas corta-fogo;
-  - Taxa de ocupação de eletrocalhas limitada a 40% inicial (Anexo B);
-  - Shaft vertical exclusivo de telecomunicações com selagem *firestop* (Anexos C e D);
-  - Afastamento mínimo de 20 cm da rede elétrica (imunidade a ruído EMI).
+## SLIDE 3: Normas de Referência
+- **ABNT NBR 14565:2025** — elementos funcionais (5.2), hierarquia (5.4), interconexão/conexão cruzada (5.4.3), mínimo de 2 TOs por área de trabalho (5.6.5.1), 90 m de cabo horizontal (8.2.2.3), T568A/T568B (10.7.1).
+- **ABNT NBR 16415:2021** — salas que contêm distribuidores (5.1.3, 5.5, 5.11), ocupação de 40% (Anexo B), shafts (Anexo C, Tabela C.1), corta-fogo (Anexo D), separação de energia (6.1).
+- Complementares: NBR 14705 (comportamento frente à chama), NBR 17040 (equipotencialização), NBR 5410.
 
 ---
 
-## SLIDE 4: Elementos Funcionais e Quantitativo de Pontos
-- **Total Geral de Pontos de Rede:** **69 pontos RJ-45 Cat6**
-  - **Pavimento Térreo (33 pontos):**
-    - Recepção e Triagem: 11 pontos (atendentes + impressora);
-    - Consultórios 1 a 4: 8 pontos (2 por consultório);
-    - Exames (USG, ECG e Coleta): 6 pontos;
-    - Câmeras CFTV IP e Wi-Fi: 6 pontos;
-    - Sala ER: 2 pontos.
-  - **1º Pavimento (36 pontos):**
-    - Consultórios 5 a 8: 8 pontos;
-    - Faturamento e Financeiro: 8 pontos (4 postos);
-    - TI, Diretoria e Sala de Reuniões: 12 pontos;
-    - Câmeras CFTV IP e Wi-Fi: 6 pontos;
-    - Recepção 1º Andar e Sala TR: 2 pontos.
-- **Conectores:** Keystone Jack Cat6 T568A banhados a ouro 50 $\mu$in.
+## SLIDE 4: Pontos de Telecomunicações
+- **69 pontos Cat6** — 33 no térreo e 36 no 1º andar.
+  - Térreo: recepção e triagem 11, consultórios 01–04 = 8, USG/ECG/coleta 6, ER 2, 4 câmeras, 2 APs.
+  - 1º andar: espera 2, consultórios 05–08 = 8, faturamento 8, TI 4, diretoria 4, reuniões 4, 4 câmeras, 2 APs.
+- 2 TOs por posto de trabalho; câmeras e APs com TO individual.
+- Identificação permanente `Pavimento-Painel-Porta` (ex.: `T-PP1-05`) na TO e no patch panel.
 
 ---
 
-## SLIDE 5: Interconexão e Hierarquia dos Subsistemas
-- **Topologia Estrela Hierárquica:**
-  - **Distribuidor de Edifício (BD / MC):** Localizado na Sala ER (Térreo).
-  - **Distribuidor de Piso (FD):** Localizado na Sala TR (1º Andar).
-- **Backbone Vertical Híbrido Redundante:**
-  - **Link Principal:** Cabo óptico multimodo **OM3** com 6 fibras (10 Gbps a 300m) terminado em DIOs com conectores LC-Duplex;
-  - **Link Secundário (Contingência):** 4 cabos de cobre Categoria 6A F/UTP (10 Gbps).
-- **Método de Conexão:** Conexão Cruzada (*Cross-Connect*) via Patch Panels de 24 portas (preserva portas dos switches contra desgaste mecânico).
+## SLIDE 5: Hierarquia e Interconexão
+- **BD + FD do térreo** combinados no rack 42U da Sala de Equipamentos (permitido pela NBR 14565, 5.6.7).
+- **FD do 1º andar** no rack 24U da Sala de Telecomunicações.
+- **Backbone de edifício** pelo shaft SH-A (~19 m): 6 fibras OM3 (10GBASE-SR) + 4 cabos Cat6A F/UTP de contingência.
+- **Modelo de conexão: interconexão** (NBR 14565, 5.4.3) — cabo permanente no patch panel → patch cord de 1,5 m → switch. Com 33/36 pontos por rack, a conexão cruzada só acrescentaria painéis sem ganho.
+- Terminação **T568A** em todas as TOs e patch panels (a norma reconhece A e B; padronizamos A).
 
 ---
 
-## SLIDE 6: Caminhos de Infraestrutura (NBR 16415)
-- **Caminho Horizontal no Entreforro:**
-  - Eletrocalhas perfuradas galvanizadas a fogo de $100 \times 50\text{ mm}$;
-  - Suspensões roscadas a cada 1,5 m de vão;
-  - Derivações para consultórios em eletrodutos PEAD 1" embutidos em drywall.
-- **Cálculo da Taxa de Ocupação (NBR 16415 Anexo B):**
-  - Área do cabo Cat6 ($\varnothing 6,0\text{ mm}$): $A_{ec} = 28,27\text{ mm}^2$;
-  - Trecho mais carregado (36 cabos no 1º andar): $A_{total} = 1.017,72\text{ mm}^2$;
-  - Seção útil da eletrocalha: $100\times 50 = 5.000\text{ mm}^2$;
-  - **Taxa de Ocupação Real:** **20,35%** (muito abaixo do teto de 40%);
-  - **Folga de Expansão Residual:** **79,6%** de capacidade livre!
+## SLIDE 6: Caminhos e Ocupação (NBR 16415, Anexo B)
+- Eletrocalha perfurada 100 × 50 mm no entreforro (h = 3,00 m), ~39 m nos dois andares; derivações em eletroduto de 25 mm.
+- Fórmula da norma: Q_mc = 0,4 × A_ie / A_ec = 0,4 × 5.000 / 28,27 ≈ **70 cabos** de 6,0 mm.
+- Trecho mais carregado (ramal da TR, 36 cabos): **20,35% de ocupação** (limite 40%) → cabem mais 34 cabos.
+- Eletroduto de 25 mm: máximo de 6 cabos; nenhuma derivação passa de 4.
+- Afastamento de projeto de 200 mm da energia e cruzamentos a 90° (NBR 16415, 6.1).
 
 ---
 
-## SLIDE 7: Salas Técnicas e Prumada Vertical (Shaft)
-- **Sala de Equipamentos (ER / MDF - Térreo):**
-  - Área: 6,0 m² ($3,0 \times 2,0\text{ m}$);
-  - Rack 19" Fechado 42U x 800mm ventilado;
-  - Nobreak Senoidal Online 3,0 kVA (autonomia de 45 min);
-  - Ar-condicionado 24/7 (18°C a 24°C) e porta corta-fogo abrindo para fora.
-- **Sala de Telecomunicações (TR / IDF - 1º Andar):**
-  - Área: 4,0 m² ($2,0 \times 2,0\text{ m}$);
-  - Rack 19" Fechado 24U x 600mm;
-  - Nobreak Senoidal 1,5 kVA.
-- **Shaft e Selagem Corta-Fogo (*Firestop*):**
-  - Prumada vertical de $400 \times 200\text{ mm}$;
-  - Selagem intumescente na laje com TRRF de 120 minutos (Anexo D da NBR 16415).
+## SLIDE 7: Salas Técnicas e Prumada
+- **ER e TR: 3,50 × 4,50 m (15,75 m²)** — acima do mínimo recomendado de 3,0 × 3,0 m.
+- **Porta de 1,00 × 2,10 m** (mínimo da NBR 16415, 5.1.3), altura livre de 3,35 m, 500/200 lx, piso antiestático, climatização dedicada (18–27 °C).
+- Áreas livres de 1,8 a 2,0 m na frente e atrás dos racks (mínimo de 0,90 m).
+- Nobreaks senoidais de 3,0 kVA (ER) e 1,5 kVA (TR), circuitos dedicados.
+- **2 shafts de 200 × 600 mm** (Tabela C.1, até 600 m²) dentro das salas: SH-A com o backbone e SH-B de reserva; selagem corta-fogo em todas as passagens (Anexo D).
 
 ---
 
-## SLIDE 8: Projeto BIM e Plantas Baixas
-- **Metodologia BIM (Building Information Modeling):**
-  - Integração da disciplina de telecomunicações (MEP) com arquitetura;
-  - Detecção prévia de interferências físicas (*clash detection*);
-  - Extração automatizada e fidedigna de quantitativos de materiais.
-- **Entregáveis Gráficos:**
-  - Planta baixa do Pavimento Térreo (rotas, tomadas, ER e shaft);
-  - Planta baixa do 1º Pavimento (rotas, tomadas, TR e shaft);
-  - Modelo paramétrico aberto **IFC4 (ISO 16739)** em `bim/clinica_cabeamento.ifc` visualizável gratuitamente no **Autodesk Viewer**.
+## SLIDE 8: Projeto BIM
+- Modelo **IFC4 (ISO 16739-1)** em `bim/clinica_cabeamento.ifc`, **validado sem erros** (IfcOpenShell).
+- Contém paredes, lajes, portas, escadas, 26 espaços, 57 `IfcOutlet`, 8 câmeras, 4 APs, eletrocalhas, cabos de backbone, racks, nobreaks, shafts e selagens.
+- Cada ponto carrega ID e comprimento calculado do enlace.
+- Plantas, vistas 3D e tabela de enlaces (Apêndice A) são geradas do mesmo modelo — mostrar plantas e vista 3D.
+- **Maior enlace: 26,2 m** (limite de 90 m); média de 19,9 m.
 
 ---
 
 ## SLIDE 9: Orçamento de Materiais e Equipamentos
-- **1. Cabos e Fibras Ópticas:** R$ 10.810,00 (8 caixas Cat6 LSZH Furukawa + cabo OM3 + Cat6A);
-- **2. Conectividade Passiva:** R$ 7.886,00 (Keystones, espelhos, 4x Patch Panels 24P, cordões, DIOs);
-- **3. Infraestrutura Metálica e Racks:** R$ 12.175,00 (Eletrocalhas 100x50, suportes, racks 42U e 24U, PDUs, selagem *firestop*);
-- **4. Proteção Elétrica e Nobreaks:** R$ 6.900,00 (UPS senoidal 3kVA + UPS 1.5kVA);
-- **Subtotal Materiais:** **R$ 37.581,00** (71,9% do investimento).
+- 1. Cabos: **R$ 13.446,83** (5 caixas Cat6 **LSZH** GigaLan Green — 1.373,1 m + 10%; OM3; Cat6A)
+- 2. Conectividade passiva e cordões: **R$ 12.815,90**
+- 3. Caminhos, racks e selagem: **R$ 12.924,84**
+- 4. Energia ininterrupta: **R$ 8.387,63** (nobreak on-line 3 kVA SNMP + 1,5 kVA)
+- 5. **Equipamentos ativos: R$ 31.055,62** — 2 switches 48 PoE+ / 4 SFP+ 10G, 4 transceptores 10GBASE-SR, firewall FortiGate 40F, 4 APs Wi-Fi 6, 8 câmeras IP PoE, NVR 16 canais
+- **Subtotal de materiais: R$ 78.630,82 (82,8%)**
+- ~71% do valor com fonte identificada (lojas nacionais e SINAPI 97238); restante estimado.
 
 ---
 
-## SLIDE 10: Orçamento de Mão de Obra e Certificação Fluke
-- **Mão de Obra Especializada:**
-  - Montagem de eletrocalhas e shaft: R$ 2.025,00;
-  - Lançamento de cabos UTP e óptico: R$ 2.415,00;
-  - Conectorização de tomadas fêmea (WA): R$ 1.380,00;
-  - Conectorização de patch panels nos racks: R$ 1.035,00;
-  - Fusão óptica de precisão em DIOs: R$ 960,00;
-  - Montagem e organização dos racks: R$ 1.300,00;
-  - **Certificação de Rede Fluke Networks DSX (NBR 14565 Seção 7):** R$ 2.070,00 (R$ 30,00/ponto com laudo técnico formal);
-  - Coordenação de engenharia e ART (CREA-MA): R$ 3.500,00;
-- **Subtotal Mão de Obra:** **R$ 14.685,00** (28,1% do investimento).
+## SLIDE 10: Mão de Obra, Configuração e Certificação
+- Montagem de caminhos, lançamento, conectorização, terminação (69 Cat6 + 8 Cat6A) e fusões.
+- Configuração dos ativos: VLANs, PoE, Wi-Fi clínico/visitantes, CFTV e firewall.
+- **Certificação de 73 enlaces metálicos** (Seção 7 e Anexo A da NBR 14565) + ensaio de atenuação das 6 fibras.
+- Identificação, documentação *as-built* e ART.
+- **Subtotal de mão de obra: R$ 16.340,00 (17,2%)**
+- Fora do escopo: computadores, telefones, servidores, licenças e obras civis.
 
 ---
 
-## SLIDE 11: Consolidação Financeira
-- **Materiais e Equipamentos:** R$ 37.581,00 (71,9%)
-- **Mão de Obra e Certificação:** R$ 14.685,00 (28,1%)
-- **INVESTIMENTO TOTAL DO PROJETO:** **R$ 52.266,00**
-- **Custo Médio por Ponto:** **R$ 757,48** (completamente instalado, identificado e certificado com laudo técnico).
-- *Excelente viabilidade técnica e financeira para uma clínica médica de médio porte.*
+## SLIDE 11: Consolidação
+- Materiais e equipamentos: R$ 78.630,82 (82,8%) — dos quais ativos R$ 31.055,62 (32,7%)
+- Mão de obra e serviços: R$ 16.340,00 (17,2%)
+- **Total: R$ 94.970,82 — cerca de R$ 1.376,39 por ponto com a rede funcionando**
+- Só infraestrutura passiva + serviços de cabeamento: cerca de R$ 890 por ponto certificado.
 
 ---
 
 ## SLIDE 12: Considerações Finais
-- **100% em Conformidade Normativa:** ABNT NBR 14565:2025 e ABNT NBR 16415:2021;
-- **Alta Disponibilidade e Segurança:**
-  - Cabos LSZH contra asfixia por fumaça tóxica;
-  - Selagem corta-fogo entre pavimentos;
-  - Nobreaks senoidais com 45 minutos de autonomia.
-- **Escalabilidade Garantida:**
-  - Ocupação de eletrocalha em 20,35% (folga de quase 80%);
-  - 28% de portas sobressalentes nos patch panels;
-  - Backbone óptico OM3 preparado para upgrades a 25G/40G.
-- **Vida Útil Projetada:** Superior a 15 anos.
+- Projeto aderente à NBR 14565:2025 e à NBR 16415:2021, com cada requisito verificado (tabela no Capítulo 4 do relatório).
+- Expansão sem obra: 27 portas livres (28,1%), espaço para mais 34 cabos na eletrocalha, shaft SH-B livre.
+- Limitação: leiaute hipotético; em obra real, compatibilizar com arquitetura, elétrica, climatização e gases medicinais usando o modelo IFC.
 
 ---
 
-## SLIDE 13: Referências Bibliográficas (ABNT)
-- ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **ABNT NBR 14565:2025**: Cabeamento estruturado para edifícios comerciais. Rio de Janeiro: ABNT, 2025.
-- ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **ABNT NBR 16415:2021**: Caminhos e espaços para cabeamento estruturado. Rio de Janeiro: ABNT, 2021.
-- TANENBAUM, A. S.; FEAMSTER, N.; WETHERALL, D. J. **Redes de Computadores**. 6. ed. São Paulo: Pearson, 2021.
-- KUROSE, J. F.; ROSS, K. W. **Redes de Computadores e a Internet: Uma Abordagem Top-Down**. 8. ed. São Paulo: Pearson, 2021.
-- FURUKAWA ELECTRIC LATAM. **Guia de Soluções de Cabeamento Estruturado para Saúde**. Curitiba: Furukawa, 2024.
+## SLIDE 13: Referências (ABNT NBR 6023)
+- ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 5410**: instalações elétricas de baixa tensão. Rio de Janeiro: ABNT, 2004.
+- ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 16415**: caminhos e espaços para cabeamento estruturado. Rio de Janeiro: ABNT, 2021.
+- ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 17040**: equipotencialização da infraestrutura de cabeamento para telecomunicações e cabeamento estruturado em edifícios e outras estruturas. Rio de Janeiro: ABNT, 2022.
+- ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 14565**: cabeamento estruturado para edifícios comerciais. Rio de Janeiro: ABNT, 2025a.
+- ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 14705**: cabos internos para telecomunicações – classificação quanto ao comportamento frente à chama. Rio de Janeiro: ABNT, 2025b.
+- INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. **ISO 16739-1**: industry foundation classes (IFC) for data sharing in the construction and facility management industries – part 1: data schema. Genebra: ISO, 2018.
+- KUROSE, J. F.; ROSS, K. W. **Redes de computadores e a Internet**: uma abordagem top-down. 8. ed. São Paulo: Pearson, 2021.
+- SOARES, L. F. G.; LEMOS, G.; COLCHER, S. **Redes de computadores**: das LANs, MANs e WANs às redes ATM. 2. ed. Rio de Janeiro: Campus, 1995.
+- TANENBAUM, A. S.; FEAMSTER, N.; WETHERALL, D. J. **Redes de computadores**. 6. ed. São Paulo: Pearson, 2021.
+- TELECOMMUNICATIONS INDUSTRY ASSOCIATION. **ANSI/TIA-568.0-E**: generic telecommunications cabling for customer premises. Arlington: TIA, 2020.

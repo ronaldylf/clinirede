@@ -2,78 +2,80 @@
 \label{cap:contextualizacao}
 
 \section{Apresentação da Edificação e Atividade Comercial}
-O presente projeto de engenharia de cabeamento estruturado e caminhos de infraestrutura tem como objeto de estudo a \textbf{Clínica Médica CliniRede}, uma edificação comercial de médio porte localizada no município de São Luís -- MA. A clínica é especializada na prestação de serviços médicos ambulatoriais integrados, atuando na realização de consultas eletivas multiprofissionais e exames diagnósticos de baixa e média complexidade, tais como Eletrocardiograma (ECG), Ultrassonografia (USG) e análises clínicas laboratoriais rápidas para coleta de sangue e fluidos.
+O presente projeto de cabeamento estruturado e de caminhos e espaços de telecomunicações tem como objeto de estudo a \textbf{Clínica Médica CliniRede}, uma edificação comercial de médio porte hipotética localizada no município de São Luís -- MA. A clínica presta serviços ambulatoriais: consultas eletivas em diversas especialidades e exames diagnósticos de baixa e média complexidade, como eletrocardiograma (ECG), ultrassonografia (USG) e coleta para análises clínicas.
 
-A estrutura física da edificação é composta por dois pavimentos (Térreo e 1º Andar), totalizando uma área construída de aproximadamente 480~$\text{m}^2$ (sendo 240~$\text{m}^2$ de área útil por pavimento, com dimensões externas de 20,0~m de comprimento por 12,0~m de largura). A edificação foi concebida sob uma arquitetura corporativa moderna em alvenaria com vedações em \textit{drywall} acústico e entreforro de placas de gesso modulares removíveis, facilitando o trânsito e a manutenção periódica das infraestruturas de telecomunicações.
+A edificação possui dois pavimentos (térreo e 1º andar) com planta retangular de 20,0~m $\times$ 12,0~m, o que resulta em 240~$\text{m}^2$ por pavimento e 480~$\text{m}^2$ de área construída total. O pé-direito entre pisos acabados é de 3,50~m, com forro modular removível a 2,70~m nas áreas de uso comum, consultórios e salas administrativas, de modo que o entreforro fica disponível para os caminhos de cabos. Os dois pavimentos são organizados em torno de um corredor central de 2,0~m de largura, no qual se encontram a escada e a eletrocalha principal, conforme as plantas apresentadas no Capítulo~\ref{cap:bim}.
 
 \section{Perfil dos Usuários e Fluxos Operacionais}
-O corpo de usuários da CliniRede é subdividido em quatro categorias principais:
+Os usuários da CliniRede dividem-se em quatro grupos:
 \begin{enumerate}
-    \item \textbf{Corpo Clínico:} Médicos de diversas especialidades (Clínica Geral, Cardiologia, Ginecologia, Ortopedia e Dermatologia) que demandam acesso contínuo e ininterrupto aos prontuários eletrônicos de pacientes, histórico de anamnese e visualização de imagens de exames;
-    \item \textbf{Equipe de Diagnóstico e Laboratório:} Técnicos de enfermagem e biomédicos responsáveis pela operação dos equipamentos de ultrassonografia, eletrocardiografia e coleta laboratorial, com transmissão de arquivos de laudos e imagens digitais leves no padrão DICOM;
-    \item \textbf{Corpo Administrativo e de Apoio:} Profissionais de recepção, faturamento de convênios médicos, financeiro, recursos humanos, coordenação clínica e suporte de TI;
-    \item \textbf{Pacientes e Visitantes:} Usuários temporários que transitam pelas áreas de espera e recepção, com demanda por acesso sem fio à internet (Wi-Fi de visitantes com segregação lógica da rede médica interna).
+    \item \textbf{Corpo clínico:} médicos de Clínica Geral, Cardiologia, Pediatria, Ginecologia, Ortopedia, Dermatologia, Oftalmologia, Nutrição e Psicologia, que acessam continuamente o prontuário eletrônico e as imagens de exames;
+    \item \textbf{Equipe de diagnóstico e laboratório:} técnicos de enfermagem e biomédicos que operam os equipamentos de USG, ECG e coleta, transmitindo laudos e imagens no padrão DICOM para o servidor local;
+    \item \textbf{Equipe administrativa e de apoio:} recepção, faturamento de convênios, financeiro, diretoria e suporte de TI;
+    \item \textbf{Pacientes e visitantes:} usuários temporários das áreas de espera, atendidos por uma rede Wi-Fi de visitantes logicamente isolada da rede clínica.
 \end{enumerate}
 
 \section{Demandas de Tráfego e Requisitos de Telecomunicações}
-A infraestrutura de rede da clínica médica deve suportar com confiabilidade, baixa latência e alta disponibilidade os seguintes serviços essenciais:
+A infraestrutura deve suportar com disponibilidade os seguintes serviços:
 \begin{itemize}
-    \item \textbf{Prontuário Eletrônico do Paciente (PEP):} Tráfego de dados transacionais criptografados e em conformidade com as diretrizes da LGPD (Lei Geral de Proteção de Dados) e normas do CFM (Conselho Federal de Medicina);
-    \item \textbf{Voz sobre IP (VoIP):} Telefonia digital IP instalada em cada consultório, guichê de recepção e sala administrativa, garantindo comunicação rápida entre recepção e médicos;
-    \item \textbf{Sistema de Circuito Fechado de TV (CFTV IP):} Câmeras de segurança com transmissão contínua de vídeo em alta resolução (Full HD), alimentadas eletricamente por meio da tecnologia \textit{Power over Ethernet} (PoE / PoE+ conforme IEEE 802.3at);
-    \item \textbf{Pontos de Acesso Sem Fio (WLAN / Wi-Fi 6):} Rádios corporativos instalados em pontos estratégicos do forro para prover cobertura homogênea e com canais segregados;
-    \item \textbf{Sistemas de Controle de Acesso e Gestão:} Catracas biométricas na entrada e impressoras de etiquetas térmicas para amostras biológicas e recibos fiscais.
+    \item \textbf{Prontuário Eletrônico do Paciente (PEP) e PACS/DICOM:} tráfego transacional e de imagens, com requisitos de sigilo da Lei Geral de Proteção de Dados (LGPD) e das resoluções do Conselho Federal de Medicina;
+    \item \textbf{Voz sobre IP (VoIP):} telefones IP em consultórios, recepção e áreas administrativas;
+    \item \textbf{Circuito fechado de TV (CFTV IP):} câmeras alimentadas por PoE (IEEE 802.3at), instaladas \textbf{apenas em áreas comuns} (recepção, entrada, corredores e caixa do faturamento), preservando a privacidade dos pacientes em consultórios e salas de exame;
+    \item \textbf{Rede sem fio (Wi-Fi 6):} dois pontos de acesso por pavimento, instalados no forro do corredor, com redes separadas para uso clínico e para visitantes;
+    \item \textbf{Equipamentos auxiliares:} impressora de etiquetas e recibos na recepção.
 \end{itemize}
 
 \section{Levantamento e Distribuição dos Pontos de Rede}
-Conforme preconizado pela norma \textbf{ABNT NBR 14565:2025}, cada Área de Trabalho (WA -- \textit{Work Area}) deve ser provida de, no mínimo, duas tomadas de telecomunicações (TO -- \textit{Telecommunications Outlet}) tipo RJ-45 fêmea de 8 vias, sendo uma destinada primordialmente a dados e outra a serviços de voz ou uso geral.
+A ABNT NBR 14565:2025, em 5.6.5.1, determina que cada área de trabalho individual seja atendida por, no mínimo, duas tomadas de telecomunicações (TO), sendo a primeira terminada em cabo balanceado de quatro pares \cite{abnt14565}. Adotou-se, portanto, um par de TOs RJ-45 por posto de trabalho; ambientes com mais de um posto (recepção, faturamento, TI, diretoria e reuniões) recebem um par por posto. Câmeras e pontos de acesso recebem uma TO individual cada.
 
-A Tabela~\ref{tab:distribuicao_pontos} apresenta o levantamento quantitativo detalhado dos postos de trabalho e tomadas de telecomunicações projetados para cada ambiente da edificação nos dois pavimentos.
+A Tabela~\ref{tab:distribuicao_pontos} apresenta o levantamento por pavimento e ambiente. A posição de cada ponto está nas plantas do Capítulo~\ref{cap:bim}, e o comprimento de cada enlace, no Apêndice~A.
 
-\begin{table}[H]
-\centering
-\small
-\caption{Distribuição dos Pontos de Telecomunicações por Pavimento e Ambiente}
-\label{tab:distribuicao_pontos}
-\begin{tabularx}{\textwidth}{lXccc}
+{\small
+\begin{longtable}{@{}l p{5.4cm} p{3.2cm} c@{}}
+\caption{Distribuição dos pontos de telecomunicações por pavimento e ambiente}\label{tab:distribuicao_pontos}\\
 \toprule
-\textbf{Pavimento} & \textbf{Ambiente / Setor} & \textbf{Estadas/TOs} & \textbf{Pontos/TO} & \textbf{Total Pontos} \\
+\textbf{Pavimento} & \textbf{Ambiente / setor} & \textbf{Postos / dispositivos} & \textbf{Pontos} \\
 \midrule
-\multirow{9}{*}{\textbf{Térreo}} 
- & Recepção Principal e Triagem & 4 mesas + 1 imp. & 2 por mesa + 1 & 9 \\
- & Triagem / Pré-consulta & 1 mesa & 2 & 2 \\
- & Consultório 01 (Clínica Geral) & 1 mesa & 2 & 2 \\
- & Consultório 02 (Cardiologia) & 1 mesa & 2 & 2 \\
- & Consultório 03 (Pediatria) & 1 mesa & 2 & 2 \\
- & Consultório 04 (Ginecologia) & 1 mesa & 2 & 2 \\
- & Sala de Ultrassonografia (USG) & 1 est. + equip. & 2 & 2 \\
- & Sala de Eletrocardiograma (ECG) & 1 est. + equip. & 2 & 2 \\
- & Laboratório de Coleta Rápida & 1 est. & 2 & 2 \\
- & Sala de Equipamentos (ER / MDF) & Gerência local & 2 & 2 \\
- & Câmeras CFTV IP (Térreo) & Teto / Entradas & 1 por câmera & 4 \\
- & Pontos de Acesso Wi-Fi (Térreo) & Entreforro & 1 por AP & 2 \\
+\endfirsthead
+\toprule
+\textbf{Pavimento} & \textbf{Ambiente / setor} & \textbf{Postos / dispositivos} & \textbf{Pontos} \\
 \midrule
-\multicolumn{2}{l}{\textbf{Subtotal Térreo}} & & & \textbf{33} \\
+\endhead
 \midrule
-\multirow{9}{*}{\textbf{1º Andar}}
- & Recepção Secundária (Espera 1º) & 1 guichê & 2 & 2 \\
- & Consultório 05 (Ortopedia) & 1 mesa & 2 & 2 \\
- & Consultório 06 (Dermatologia) & 1 mesa & 2 & 2 \\
- & Consultório 07 (Oftalmologia) & 1 mesa & 2 & 2 \\
- & Consultório 08 (Nutrição/Psicologia) & 1 mesa & 2 & 2 \\
- & Faturamento e Financeiro & 4 mesas & 2 por mesa & 8 \\
- & Diretoria e Coordenação Clínica & 1 mesa + conf. & 4 & 4 \\
- & Sala de Suporte de TI / Redes & 2 bancadas & 2 por bancada & 4 \\
- & Sala de Reuniões / Telemedicina & 1 mesa + display & 4 & 4 \\
- & Sala de Telecomunicações (TR / IDF) & Gerência local & 2 & 2 \\
- & Câmeras CFTV IP (1º Andar) & Corredor / Hall & 1 por câmera & 4 \\
- & Pontos de Acesso Wi-Fi (1º Andar) & Entreforro & 1 por AP & 2 \\
-\midrule
-\multicolumn{2}{l}{\textbf{Subtotal 1º Andar}} & & & \textbf{36} \\
-\midrule
-\multicolumn{2}{l}{\textbf{TOTAL GERAL DE PONTOS DE REDE}} & & & \textbf{69} \\
+\multicolumn{4}{r}{\textit{continua na próxima página}} \\
+\endfoot
 \bottomrule
-\end{tabularx}
-\end{table}
+\endlastfoot
+\textbf{Térreo} & Recepção e triagem & 4 postos + 1 impressora & 9 \\
+ & Triagem / pré-consulta & 1 posto & 2 \\
+ & Consultório 01 (Clínica Geral) & 1 posto & 2 \\
+ & Consultório 02 (Cardiologia) & 1 posto & 2 \\
+ & Consultório 03 (Pediatria) & 1 posto & 2 \\
+ & Consultório 04 (Ginecologia) & 1 posto & 2 \\
+ & Sala de Ultrassonografia (USG) & 1 posto + equipamento & 2 \\
+ & Sala de Eletrocardiograma (ECG) & 1 posto + equipamento & 2 \\
+ & Laboratório de coleta & 1 posto & 2 \\
+ & Sala de Equipamentos (ER) & console de gerência & 2 \\
+ & Câmeras CFTV IP & 4 câmeras (áreas comuns) & 4 \\
+ & Pontos de acesso Wi-Fi & 2 APs (forro do corredor) & 2 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Subtotal térreo}} & \textbf{33} \\
+\midrule
+\textbf{1º andar} & Recepção / espera & 1 posto & 2 \\
+ & Consultório 05 (Ortopedia) & 1 posto & 2 \\
+ & Consultório 06 (Dermatologia) & 1 posto & 2 \\
+ & Consultório 07 (Oftalmologia) & 1 posto & 2 \\
+ & Consultório 08 (Nutrição / Psicologia) & 1 posto & 2 \\
+ & Faturamento e financeiro & 4 postos & 8 \\
+ & Suporte de TI & 2 bancadas & 4 \\
+ & Diretoria clínica & 2 postos & 4 \\
+ & Reuniões / telemedicina & mesa + painel de vídeo & 4 \\
+ & Câmeras CFTV IP & 4 câmeras (áreas comuns) & 4 \\
+ & Pontos de acesso Wi-Fi & 2 APs (forro do corredor) & 2 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Subtotal 1º andar}} & \textbf{36} \\
+\midrule
+\multicolumn{3}{l}{\textbf{Total geral de pontos de telecomunicações}} & \textbf{69} \\
+\end{longtable}}
 
-A partir do total de 69 pontos de rede mapeados (33 no pavimento térreo e 36 no primeiro pavimento), estabelece-se a base dimensional para a seleção de hardware de conexão (patch panels), dimensionamento dos racks, cálculo de cabos e determinação da taxa de ocupação dos caminhos de cabos, conforme abordado nos capítulos subsequentes.
+O total de 69 pontos (33 no térreo e 36 no 1º andar) é a base para a escolha do hardware de conexão, o dimensionamento dos racks, o quantitativo de cabos e o cálculo de ocupação dos caminhos, tratados nos capítulos seguintes.
